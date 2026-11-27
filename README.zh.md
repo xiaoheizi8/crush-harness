@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/crush-logo.png" width="128" height="128" alt="Crush Harness logo" />
+</p>
+
 # Crush Harness
 
 [English](README.md) | 中文
@@ -12,6 +16,10 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue.svg)](https://typescriptlang.org)
 [![Cordis](https://img.shields.io/badge/Cordis-everything%20is%20a%20plugin-8a2be2.svg)](https://github.com/cordiverse/cordis)
 [![DeepSeek](https://img.shields.io/badge/DeepSeek-chat-orange.svg)](https://www.deepseek.com/)
+
+<p align="center">
+  <img src="docs/assets/crush-ui-hero.png" width="720" alt="Crush Harness hero screen" />
+</p>
 
 Crush Harness（`crush`）是 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（由 [DeepSeek AI](https://deepseek.com) 开发）的、人格优先的社区 fork，由 [xiaoheizi8](https://github.com/xiaoheizi8) 维护。它自带 `crush` profile——一个为 [crush-skills](https://github.com/xiaoheizi8/crush-skills) 生成的角色量身调校的陪伴 preset。
 

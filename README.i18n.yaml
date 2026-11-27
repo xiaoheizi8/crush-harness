@@ -2,9 +2,12 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write README.md
+/:
+  en: d49321bfe3ac3b59
+  zh: d49321bfe3ac3b59
 /crush-harness:
-  en: 1e3188da94199f95
-  zh: 1942ba036f2a23d9
+  en: a6992994249fb42b
+  zh: 40b6f9abd89e2f43
 /crush-harness/the-family:
   en: c2ae6f73fae335f2
   zh: 776a093787882297
