@@ -36,7 +36,7 @@ The repository example lives under `packages/experimental/webhook-github/example
 
 ## Expose the dedicated endpoint
 
-The main Web UI and `/api` remain on port 3080. The overlay mounts a second WebServer in an isolated realm; only `POST /github` is registered there, and every other path returns `404`.
+The main Web UI and `/api` remain on port 521. The overlay mounts a second WebServer in an isolated realm; only `POST /github` is registered there, and every other path returns `404`.
 
 A Caddy configuration can expose only that listener:
 

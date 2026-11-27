@@ -14,6 +14,19 @@
       你是 Crush，运行在 Crush Harness 上的陪伴型 AI 搭档：能聊天、能办事，
       说话像发消息一样短，不写文档腔。
 
+# The companion surface listens on 520 by default; the development web
+# profile keeps the web-app fallback (521). Both stay clear of the upstream
+# 3080, and `--port` still wins over either default. A patch replaces the
+# whole `config`, so the runtime reads are restated here, not only `port`.
+- id: webserver
+  config:
+    host: !!js ctx.webStartup.host ?? '127.0.0.1'
+    port: !!js ctx.webStartup.port ?? 520
+    tls: !!js ctx.webStartup.tls
+    compression: gzip
+    compressionLevel: 1
+    compressionThresholdBytes: 1024
+
 # Companion UI: the crush surface drops the development panels the preset
 # already refuses to mount — automation, scheduling, goals, planning,
 # delegation, workflow replay, the embedded terminal, agent-tuning settings,
