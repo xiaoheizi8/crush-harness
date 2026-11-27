@@ -1,0 +1,79 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write apps/desktop/README.md
+/:
+  en: 0d36989eb614345d
+  zh: a0a1a18c07621393
+/crush-harness-desktop:
+  en: a08abda6e138041b
+  zh: 087d4c0c2f3c73fe
+/crush-harness-desktop/summary:
+  en: 7bc8bf30de693222
+  zh: e85993d8852b6cab
+/crush-harness-desktop/table-of-contents:
+  en: 127ea90553cb6af7
+  zh: 7b1c5aec8558c684
+/crush-harness-desktop/application-overview:
+  en: 5909049c002397d6
+  zh: d1045feaff64c4bd
+/crush-harness-desktop/terminal-command:
+  en: f85bee6b7e853eb4
+  zh: f9f0d0b70419f76a
+/crush-harness-desktop/closing-the-window-and-quitting:
+  en: 26845839506dac74
+  zh: c6f8d72ef11ae91c
+/crush-harness-desktop/key-technical-decisions:
+  en: 26fa6133ba62fb4a
+  zh: 2dd780919b11ee62
+/crush-harness-desktop/key-technical-decisions/bundled-workspace-dependencies:
+  en: d5477109c428a02b
+  zh: 9c5f79fee42f62d5
+/crush-harness-desktop/bundled-command-runtime:
+  en: 8fbe589d9e348d8e
+  zh: 18f47a2117978704
+/crush-harness-desktop/installation-ownership:
+  en: 30969a9e892534ef
+  zh: ec27ca4cec708cf3
+/crush-harness-desktop/installation-ownership/runtime-and-plugin-activation:
+  en: 4951cd3ee659eb33
+  zh: 96bdd6358dad587a
+/crush-harness-desktop/installation-ownership/host-environment:
+  en: 6c4a0b00a4b8c1e9
+  zh: 2e6687e7bb9c1ce7
+/crush-harness-desktop/develop:
+  en: 21695be6daad0461
+  zh: fda9be7194fb5e6b
+/crush-harness-desktop/develop/startup-onboarding:
+  en: 67dc7ef3e293236a
+  zh: 1b224db684a2d1d7
+/crush-harness-desktop/develop/welcome-window-appearance:
+  en: 617a89aeb28131b9
+  zh: 4d84bd5d86501c86
+/crush-harness-desktop/package:
+  en: 7200a35dbed997c3
+  zh: 511d6961530757f1
+/crush-harness-desktop/windows-installer-interface:
+  en: 1bd0bc522f5f2476
+  zh: 7a256023f419b24b
+/crush-harness-desktop/updates:
+  en: 56e1fef45ae4a50b
+  zh: 83ffe13e10b200d7
+/crush-harness-desktop/updates/local-desktop-settings:
+  en: fc69a8a5a978bf07
+  zh: a746589ff10ac919
+/crush-harness-desktop/updates/mandatory-update-policy:
+  en: 852c7349b13a976d
+  zh: 95ad409df811a858
+/crush-harness-desktop/updates/local-updater-qualification:
+  en: 01c03359432a822e
+  zh: 542e2858a547db77
+/crush-harness-desktop/low-level-development-overrides:
+  en: b98ebbb788b5660b
+  zh: aa5a6d6b3a9e9a5e
+/crush-harness-desktop/known-limitations:
+  en: 495b749477c03dec
+  zh: 7f7fb5afd162ee46
+/crush-harness-desktop/dev-note:
+  en: 8e26b460ba31f21b
+  zh: fbcd0307b3867125

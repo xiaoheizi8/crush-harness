@@ -1,0 +1,58 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write apps/desktop/packaging/README.md
+/:
+  en: 9bc7767fc1bced33
+  zh: 4f6198337a573cf4
+/desktop-packaging:
+  en: b35e10c88ade04fe
+  zh: a2d09add03407b91
+/desktop-packaging/summary:
+  en: e98e516b9e1bd0f4
+  zh: 1a2abd7d89ef78a1
+/desktop-packaging/table-of-contents:
+  en: a6203dc2e690c7e1
+  zh: 07b516549b8e3328
+/desktop-packaging/choose-a-build-path:
+  en: fe9aa53ddcda6358
+  zh: 37b2f08e3bcd7d88
+/desktop-packaging/release-versions:
+  en: 4126b106ea8cf9ff
+  zh: 49ca65fe4a20ce91
+/desktop-packaging/configuration-and-local-builds:
+  en: a687d9cf8e11ed44
+  zh: cc5f57013cfae489
+/desktop-packaging/windows-actions-packaging:
+  en: b39449c2f945cab9
+  zh: a742ba9efa282be8
+/desktop-packaging/macos-self-hosted-packaging:
+  en: 760e6392583403e7
+  zh: 05c036b2a9c85385
+/desktop-packaging/unsigned-windows-test-installer:
+  en: 119d5b8d7b042508
+  zh: 56b881b9acee9a74
+/desktop-packaging/local-macos-dmg-without-release-signing:
+  en: 69fb514e4218b42c
+  zh: 887e6c9ea4cff59d
+/desktop-packaging/macos-release-signing-and-diagnostics:
+  en: e632b8143f005098
+  zh: b1da0370ae0b0f40
+/desktop-packaging/directory-builds-and-preparation:
+  en: 6e50c30bd20a0a14
+  zh: 23bdc6f7e857aafc
+/desktop-packaging/local-official-bundles-from-a-loopback-registry:
+  en: ad19acab0e40472f
+  zh: 4bdbb46dd296211a
+/desktop-packaging/runtime-file-selection-and-installation-checks:
+  en: eaf04cd8d4638b8f
+  zh: 852a53b85d78878f
+/desktop-packaging/desktop-runtime-preparation:
+  en: b464de7b04f90d0e
+  zh: 8f970ec2799a623f
+/desktop-packaging/installation-and-release-verification:
+  en: eb35eb973b796643
+  zh: c1c52311632b7296
+/desktop-packaging/dev-note:
+  en: 691194744993dfaa
+  zh: e5798faf99546ff8

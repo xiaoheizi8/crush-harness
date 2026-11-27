@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/badge-skill-bundle/README.md
+/:
+  en: 35665917f89e8586
+  zh: 33c266664e62560e
+/deepseek-ai-dsh-experimental-badge-skill-bundle:
+  en: e9f3f3f4aea1c588
+  zh: 706c6a9f82b3358a
+/deepseek-ai-dsh-experimental-badge-skill-bundle/summary:
+  en: 2f8d078c3177b156
+  zh: 734a38cf0453224c
+/deepseek-ai-dsh-experimental-badge-skill-bundle/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 988e839059414d27
+/deepseek-ai-dsh-experimental-badge-skill-bundle/use-this-package:
+  en: 7a288a46574ea07a
+  zh: b7cf54969c97f386
+/deepseek-ai-dsh-experimental-badge-skill-bundle/understand-the-implementation:
+  en: e1ce6533996f4fe6
+  zh: 5bf2931419881347
+/deepseek-ai-dsh-experimental-badge-skill-bundle/further-exploration:
+  en: 20bf055137af811e
+  zh: c1d8ca9c25928650
+/deepseek-ai-dsh-experimental-badge-skill-bundle/model-experience:
+  en: 456435472409223d
+  zh: c76499dcbad46745
+/deepseek-ai-dsh-experimental-badge-skill-bundle/model-experience/kv-cache-effect:
+  en: 1b2209bbbf869b1a
+  zh: 5b9de62271343e4e
+/deepseek-ai-dsh-experimental-badge-skill-bundle/known-limitations-and-deferred-work:
+  en: b27c0eb9ccdcaa0d
+  zh: 7d51470bec70861a
+/deepseek-ai-dsh-experimental-badge-skill-bundle/known-limitations-and-deferred-work/dev-note:
+  en: 279d01435256cd2a
+  zh: 83780964e5de2f54

@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/core-guidelines/README.md
+/crush-core-guidelines:
+  en: 31290c834a7c6f29
+  zh: 2538897856e0b3e5
+/crush-core-guidelines/summary:
+  en: a3e75665d8967507
+  zh: 818b862a87b2c042
+/crush-core-guidelines/sections:
+  en: d01356208379d52c
+  zh: 5db9008bd7fd339f
+/crush-core-guidelines/status-and-scope:
+  en: b289c401966a8ea2
+  zh: 58576c3245e4e110
+/crush-core-guidelines/introduction:
+  en: 5b8a82e7c85129d1
+  zh: 05f02b6a5a94afd2

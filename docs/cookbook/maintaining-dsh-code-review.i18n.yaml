@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for maintaining-dsh-code-review.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/cookbook/maintaining-dsh-code-review.md
+/maintaining-the-dsh-code-review-skill:
+  en: 7356eb0a9cc41144
+  zh: 3194fbcf27f4fac1
+/maintaining-the-dsh-code-review-skill/what-the-maintainer-receives:
+  en: 1c4d0f340591ca39
+  zh: 81bd728a7c2296cb
+/maintaining-the-dsh-code-review-skill/what-the-operator-does-with-a-candidate-diff:
+  en: 23f691f6eedd849b
+  zh: 3bfa0ddd533759da
+/maintaining-the-dsh-code-review-skill/when-a-run-produces-no-candidate:
+  en: feb6d261939d6c19
+  zh: 044d8238cd6537d3
+/maintaining-the-dsh-code-review-skill/interruptions-and-handoff:
+  en: 63e128a5d342527f
+  zh: 0610ddb0d79ed95f
+/maintaining-the-dsh-code-review-skill/where-the-operator-s-private-setup-lives:
+  en: ae06145764738c16
+  zh: d527b944db8c52be

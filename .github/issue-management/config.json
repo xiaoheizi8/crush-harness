@@ -1,0 +1,19 @@
+{
+  "organization": "crush-harness",
+  "repository": "crush-harness",
+  "projectNumber": 1,
+  "projectTitle": "Crush Issue Management",
+  "lifecycleActor": "dsh-issue-management",
+  "priorityField": "Priority",
+  "startDateField": "Start Date",
+  "projectTimeZone": "Asia/Shanghai",
+  "statuses": [
+    "Inbox",
+    "Backlog",
+    "Ready",
+    "In progress",
+    "In review",
+    "Done",
+    "No action"
+  ]
+}

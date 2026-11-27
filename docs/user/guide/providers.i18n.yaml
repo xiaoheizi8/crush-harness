@@ -1,0 +1,40 @@
+# Bilingual-pair consistency record for providers.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/user/guide/providers.md
+/configure-models:
+  en: b1631dcf25e805a1
+  zh: 8ded02e2ae87f00b
+/configure-models/configure-deepseek:
+  en: cd1181ca5b9f0c1f
+  zh: e673b6a5608ada22
+/configure-models/add-a-third-party-provider:
+  en: 97f96709eb45c895
+  zh: cc3887f253da86a3
+/configure-models/add-a-custom-model-api:
+  en: 1f55d7d94cbfbd80
+  zh: 94e5a8bc7625d760
+/configure-models/add-a-custom-model-api/discover-models:
+  en: ec10ba53a00eddc6
+  zh: 857373a4e0fefee4
+/configure-models/select-a-model:
+  en: 281b2f40645aa5eb
+  zh: 861bfe9584d9d30f
+/configure-models/advanced-configuration:
+  en: dc1ce581d6523728
+  zh: 9eb84bff05d41330
+/configure-models/advanced-configuration/image-input:
+  en: 6e63711e6e85ee4b
+  zh: 03b77f014e731d1f
+/configure-models/advanced-configuration/deepseek-account-models:
+  en: 914d45c3815f9954
+  zh: 311a18eb0e0d6dd9
+/configure-models/advanced-configuration/reasoning-effort:
+  en: 1f1fabd97b080a61
+  zh: 546a07f3e5358a3d
+/configure-models/advanced-configuration/request-compatibility:
+  en: 211c7ace4f016bd6
+  zh: 66154a6679232c4c
+/configure-models/troubleshooting:
+  en: 941e0027d0decaad
+  zh: 4233dbb97c08d348

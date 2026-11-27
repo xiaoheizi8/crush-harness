@@ -1,0 +1,15 @@
+# The dsh-crush bundle patch: turns the shipped Web composition into the Crush
+# companion. Sessions default to the `crush` agent preset (declared in
+# presets/crush.patch.yml, listed after this file in `package.json`
+# `dsh.bundle.patch`), and the bundle-plane deployment persona follows the
+# same character so surfaces outside the preset realm stay in voice.
+
+- id: agent-preset-registry
+  config:
+    default: crush
+
+- id: system-prompt
+  config:
+    personaPrefix: >-
+      你是 Crush，运行在 Crush Harness 上的陪伴型 AI 搭档：能聊天、能办事，
+      说话像发消息一样短，不写文档腔。

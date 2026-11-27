@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for mcp-memory.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/user/guide/mcp-memory.md
+/connect-a-third-party-memory-mcp-server:
+  en: 46af069d946cfb70
+  zh: e30ac52a87b7a75c
+/connect-a-third-party-memory-mcp-server/what-crush-does:
+  en: 093468daed16088b
+  zh: 654f52abec63bb54
+/connect-a-third-party-memory-mcp-server/choose-one:
+  en: 257a536ce62bc959
+  zh: 600ed7ccf29085e4
+/connect-a-third-party-memory-mcp-server/enable-one:
+  en: 25e4e392f1148051
+  zh: 05f528207eddc1ce
+/connect-a-third-party-memory-mcp-server/provider-setup:
+  en: ea88b3912a142edc
+  zh: aaccbb2fb9a851a4
+/connect-a-third-party-memory-mcp-server/provider-setup/memorix:
+  en: e48c297d5a5c040d
+  zh: dd72755f89449c60
+/connect-a-third-party-memory-mcp-server/provider-setup/mcp-reference-memory:
+  en: 1a45bda9e494fdc5
+  zh: 023762442a122f89
+/connect-a-third-party-memory-mcp-server/provider-setup/engram:
+  en: 7d9206c0f3a42553
+  zh: ee4d84ce552accb7
+/connect-a-third-party-memory-mcp-server/optional-shared-model-instruction:
+  en: a73ec04d8fb8bee8
+  zh: 1366be44ea1745c7
+/connect-a-third-party-memory-mcp-server/verify-write-fresh-session-recall-and-use:
+  en: bef2b0eab5d4193a
+  zh: a750f30ea028de4e
+/connect-a-third-party-memory-mcp-server/bring-another-mcp-server:
+  en: a64eb09726e63a83
+  zh: 83838d5f27f51d22

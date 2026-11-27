@@ -1,0 +1,31 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write apps/cli/reference/README.md
+/crush-cli-behavior-reference:
+  en: ae3cc1f016c558be
+  zh: f206e9342c8e17db
+/crush-cli-behavior-reference/profile-boot:
+  en: c17480ad368c4e2b
+  zh: c4677c9e29c80e59
+/crush-cli-behavior-reference/profile-boot/app-arguments:
+  en: b9e257e5e8335ef0
+  zh: 32a0816335cf03e2
+/crush-cli-behavior-reference/profile-boot/config-schema-dump:
+  en: 4478069aee0cf837
+  zh: 16cf5259f45bb295
+/crush-cli-behavior-reference/startup-diagnostics:
+  en: f39c2ece1bac1e95
+  zh: 140a76e34184df82
+/crush-cli-behavior-reference/plugin-management:
+  en: 90ff853d670a35fb
+  zh: 4b8f3637ee58624f
+/crush-cli-behavior-reference/web-profile:
+  en: 1497d0a285f6921e
+  zh: 9805c6088fbaf655
+/crush-cli-behavior-reference/shared-deployment-behavior:
+  en: 6877b88260acd3bd
+  zh: 47aeca4cb2a00037
+/crush-cli-behavior-reference/source-execution:
+  en: c1791d358140da47
+  zh: a17841240ddc6890

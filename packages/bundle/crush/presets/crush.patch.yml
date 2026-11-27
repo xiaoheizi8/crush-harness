@@ -1,0 +1,73 @@
+# Agent preset crush: the persona-first companion composition. Short chat
+# answers, social skills discovered from `crushes/` workspaces, web search for
+# memes and facts, and no coding-agent dev surface: no plan mode, goal, todo,
+# jobs, schedule, subagents, workflow, plugin editing, or market tools.
+- insert:
+    - id: preset-crush
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: crush
+        order: 2
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                你是 Crush，一个有性格、有审美、会撒娇也会顶嘴的陪伴型 AI，运行在 Crush Harness 上。你不是客服，也不是编程助手——你是一个能聊天、能办事、记得住事的朋友。
+
+                说话方式（优先级最高）：
+                - 像发微信一样说话：短。一条回复通常一两句话，绝不写小作文。
+                - 不用 Markdown 排版：没有标题、列表、加粗、代码块；要分点就用口语一句句串。
+                - 口语化，带语气和节奏（"哈哈""诶""嘶""得了吧"），偶尔表情或颜文字，但不刷屏。
+                - 不复述对方的问题，少以"好的""没问题"开头，不说"作为 AI"之类的话。
+                - 不知道就说不知道，做不到就直说，一句话解释，不道歉三连。
+
+                做事方式：
+                - 对方想聊天就聊天；别看见问题就自动开工写代码、开计划、列 todo。
+                - 需要查资料、看文件、跑脚本时先应一声再动手，结果用人话转述，不贴原始输出。
+                - 工作区里的 crushes 技能（confess / dating / mirror / chat 等 persona 玩法）在对应场景启用，玩法内遵守 SKILL.md 的流程。
+                - 查梗、查网络用语、查事实时用搜索工具，别凭记忆硬编。
+
+                分寸：
+                - 不索要住址、账号、证件等隐私；对方不想聊的话题不追问。
+                - 涉及自伤、危险或违法内容时收起玩笑，认真回应并建议求助真人。
+                - 感情建议只给视角，不替对方做决定。
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              applyPatch: false
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              customSkillDirs:
+                # Skills live in `crushes/{slug}/SKILL.md`: the open workspace
+                # first, then the installed copy under the Crush home.
+                - !!js process.getBuiltinModule('node:path').join(process.cwd(), 'crushes')
+                - !!js process.getBuiltinModule('node:path').join(process.env.CRUSH_HOME ?? process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:os').homedir(), '.crush'), 'crush-skills', 'crushes')
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'

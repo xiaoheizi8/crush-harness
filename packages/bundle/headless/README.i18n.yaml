@@ -1,0 +1,73 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/bundle/headless/README.md
+/:
+  en: 250ed535dedc46e9
+  zh: fb473828b0392dfb
+/deepseek-ai-dsh-headless:
+  en: 605b67ee9f21d085
+  zh: df2687a69f362493
+/deepseek-ai-dsh-headless/summary:
+  en: 1b1d06d13fdd6a28
+  zh: ba630c2ad4ff7588
+/deepseek-ai-dsh-headless/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/deepseek-ai-dsh-headless/use-this-package:
+  en: 4447012f4c84100d
+  zh: faf579ae9f04c096
+/deepseek-ai-dsh-headless/use-this-package/running-a-one-shot-task:
+  en: de779dc448355771
+  zh: a3e2ccaeeec3613d
+/deepseek-ai-dsh-headless/use-this-package/credentials:
+  en: feb5f93a2e824151
+  zh: 8596ce2987e4633d
+/deepseek-ai-dsh-headless/use-this-package/choosing-the-session-identity:
+  en: 85120c2d6db2cac4
+  zh: bac532df6c84e755
+/deepseek-ai-dsh-headless/use-this-package/supervising-implementation-tasks:
+  en: b10dee3026e8d999
+  zh: 63eda004e228a48a
+/deepseek-ai-dsh-headless/use-this-package/experimental-auto-review:
+  en: ac060bf78cf157b6
+  zh: 5e099abb8c10b96b
+/deepseek-ai-dsh-headless/use-this-package/machine-readable-output:
+  en: c8a90b16023eb04a
+  zh: 58eec3550ea70f34
+/deepseek-ai-dsh-headless/use-this-package/when-to-use-it:
+  en: 473f1d0fe29cc116
+  zh: 5c35aa86d7cc6f11
+/deepseek-ai-dsh-headless/use-this-package/help-and-task-errors:
+  en: c408fc70a1ce697c
+  zh: 9aa46e7dd6dfb0a2
+/deepseek-ai-dsh-headless/understand-the-implementation:
+  en: be1b73a6d0ee3902
+  zh: bdba099685d68b27
+/deepseek-ai-dsh-headless/understand-the-implementation/run-flow:
+  en: fdef19c52550fdf8
+  zh: c4bab4fb6972cf10
+/deepseek-ai-dsh-headless/understand-the-implementation/patch-surface-over-base:
+  en: e192267973792ad1
+  zh: ef78428a68dff9e4
+/deepseek-ai-dsh-headless/understand-the-implementation/exit-mapping:
+  en: ac8050561a5c59cc
+  zh: b4fd88375a849644
+/deepseek-ai-dsh-headless/understand-the-implementation/source-map:
+  en: fbda2df5fd109682
+  zh: 3a92aec4d9dfd9c8
+/deepseek-ai-dsh-headless/further-exploration:
+  en: 65aebf0f8ab3047c
+  zh: 85616d3859073c4b
+/deepseek-ai-dsh-headless/model-experience:
+  en: c5a0991833f64dd7
+  zh: 46f9feb255778f11
+/deepseek-ai-dsh-headless/model-experience/kv-cache-effect:
+  en: 0b0f74b412c7c6d8
+  zh: 6e8f918d0c4bf342
+/deepseek-ai-dsh-headless/known-limitations-and-deferred-work:
+  en: 7f656dd3dce23137
+  zh: d7be2a2edb22169a
+/deepseek-ai-dsh-headless/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

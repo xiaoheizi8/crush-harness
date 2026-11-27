@@ -1,0 +1,34 @@
+# Bilingual-pair consistency record for cli-help.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/cli-help.md
+/:
+  en: d11ca88bdc409249
+  zh: d11ca88bdc409249
+/crush-cli-help:
+  en: 597f201e0b46afd2
+  zh: 098d555fb1df796a
+/crush-cli-help/contents:
+  en: 84f3b4d6a0427f0d
+  zh: 1f68d5d8f1be2718
+/crush-cli-help/crush:
+  en: 51033514eda96ac6
+  zh: 82729b1626874858
+/crush-cli-help/crush-plugin:
+  en: e4c545896745d188
+  zh: 112f7c72440a4290
+/crush-cli-help/crush-acp:
+  en: 030b30fea62114c2
+  zh: 640abe0dad52b73d
+/crush-cli-help/crush-headless:
+  en: 389957adef9547c8
+  zh: 6f45017cf495b610
+/crush-cli-help/crush-sdk:
+  en: 14d3e35739774fcb
+  zh: 9f2dce94224a8e11
+/crush-cli-help/crush-sdk-minimal:
+  en: 3931937a8c1b2e9a
+  zh: 328d735063910c07
+/crush-cli-help/crush-web:
+  en: fad1a73a9fe87b48
+  zh: fe0d232cb640fa5c

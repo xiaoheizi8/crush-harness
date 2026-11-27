@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write python/README.md
+/crush-harness-python-sdk:
+  en: 01457a5483b4d9e5
+  zh: 1fae198619ae2eb1
+/crush-harness-python-sdk/packages:
+  en: 269a20fca83d0d94
+  zh: 09a801399db24e64
+/crush-harness-python-sdk/behavior:
+  en: 13affed1f3f2109d
+  zh: c22eac5b0c9c5a80
+/crush-harness-python-sdk/contributor-workflows:
+  en: 292b8aab762f515a
+  zh: 93da3d5c6af97d70

@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.1-alpha.1/plugin-option-placement/guide.md
+/:
+  en: 467f6508302627d8
+  zh: 35f2d0b9bf49cac0
+/crush-plugin-option-placement:
+  en: b441d89911e4f700
+  zh: e42263b002826510
+/crush-plugin-option-placement/change:
+  en: 73d090ac1461d15b
+  zh: c787ba21ea898b52
+/crush-plugin-option-placement/migration:
+  en: 9db56b7b29faff45
+  zh: f1515f45e9f6b2da

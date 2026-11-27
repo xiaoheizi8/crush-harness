@@ -1,0 +1,67 @@
+{
+  "dialogs": [
+    {
+      "type": "info",
+      "title": "Manage crush Command",
+      "message": "Add the Desktop command to your terminal.",
+      "detail": "Desktop command: /usr/local/bin/crush",
+      "buttons": [
+        "Install",
+        "Cancel"
+      ],
+      "defaultId": 0,
+      "cancelId": 1
+    },
+    {
+      "type": "info",
+      "title": "Manage crush Command",
+      "message": "The Desktop command is installed.",
+      "detail": "Desktop command: /usr/local/bin/crush\n\nCurrent crush command: /usr/local/bin/crush",
+      "buttons": [
+        "Close",
+        "Repair",
+        "Remove"
+      ],
+      "defaultId": 0,
+      "cancelId": 0
+    },
+    {
+      "type": "info",
+      "title": "Manage crush Command",
+      "message": "The Desktop command needs repair.",
+      "detail": "Desktop command: /usr/local/bin/crush",
+      "buttons": [
+        "Close",
+        "Repair",
+        "Remove"
+      ],
+      "defaultId": 0,
+      "cancelId": 0
+    },
+    {
+      "type": "warning",
+      "title": "Manage crush Command",
+      "message": "The Desktop command is installed.",
+      "detail": "Desktop command: /usr/local/bin/crush\n\nCurrent crush command: /opt/homebrew/bin/crush\n\nAnother crush takes precedence. Remove or reorder that installation to use the Desktop command by default. You can also run the Desktop command by its full path.",
+      "buttons": [
+        "Close",
+        "Repair",
+        "Remove"
+      ],
+      "defaultId": 0,
+      "cancelId": 0
+    },
+    {
+      "type": "info",
+      "title": "Manage crush Command",
+      "message": "Add the Desktop command to your terminal.",
+      "detail": "Desktop command: /usr/local/bin/crush\n\nYour shell command could not be verified. An alias or another crush installation may take precedence.",
+      "buttons": [
+        "Install",
+        "Cancel"
+      ],
+      "defaultId": 0,
+      "cancelId": 1
+    }
+  ]
+}
