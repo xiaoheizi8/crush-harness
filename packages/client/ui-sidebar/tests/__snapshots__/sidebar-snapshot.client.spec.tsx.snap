@@ -142,10 +142,10 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
               >
                 <svg
                   aria-hidden="true"
-                  data-content="0faf68d3"
+                  data-content="6d87df18"
                   fill="none"
-                  height="22"
-                  viewBox="0 0 24 22"
+                  height="24"
+                  viewBox="0 0 24 24"
                   width="24"
                 />
               </span>
@@ -302,10 +302,10 @@ exports[`sidebar shell snapshots > renders the collapsed rail after the crossfad
           >
             <svg
               aria-hidden="true"
-              data-content="0faf68d3"
+              data-content="6d87df18"
               fill="none"
-              height="22"
-              viewBox="0 0 24 22"
+              height="24"
+              viewBox="0 0 24 24"
               width="24"
             />
           </div>
@@ -433,10 +433,10 @@ exports[`sidebar shell snapshots > renders the expanded column (wordmark, capsul
               >
                 <svg
                   aria-hidden="true"
-                  data-content="0faf68d3"
+                  data-content="6d87df18"
                   fill="none"
-                  height="22"
-                  viewBox="0 0 24 22"
+                  height="24"
+                  viewBox="0 0 24 24"
                   width="24"
                 />
               </span>
@@ -599,10 +599,10 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
               >
                 <svg
                   aria-hidden="true"
-                  data-content="0faf68d3"
+                  data-content="6d87df18"
                   fill="none"
-                  height="22"
-                  viewBox="0 0 24 22"
+                  height="24"
+                  viewBox="0 0 24 24"
                   width="24"
                 />
               </span>

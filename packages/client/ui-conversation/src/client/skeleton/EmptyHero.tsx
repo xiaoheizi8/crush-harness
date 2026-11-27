@@ -82,7 +82,7 @@ export function HeroShell({ t, renderSlot, headline, children }: HeroShellProps)
     <div className={css.root}>
       <div className={css.stack}>
         <div className={css.headline}>
-          {/* figma 34:10412: mark 34×31 leading the headline, gap 10. */}
+          {/* figma 34:10412: mark 34×34 leading the headline, gap 10. */}
           <span className={css.fishHitbox}>
             {renderSlot('conversation.hero.brand.mark', { size: 34, className: css.fish }, {
               fallback: <FishLogo size={34} className={css.fish} />,
