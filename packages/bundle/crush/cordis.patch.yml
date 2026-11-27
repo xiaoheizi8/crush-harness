@@ -13,3 +13,59 @@
     personaPrefix: >-
       你是 Crush，运行在 Crush Harness 上的陪伴型 AI 搭档：能聊天、能办事，
       说话像发消息一样短，不写文档腔。
+
+# Companion UI: the crush surface drops the development panels the preset
+# already refuses to mount — automation, scheduling, goals, planning,
+# delegation, workflow replay, the embedded terminal, agent-tuning settings,
+# and the plugin/MCP management pages. Disabling (not deleting) keeps the
+# shared web-app composition intact for the development profile.
+- id: ui-jobs
+  disabled: true
+
+- id: ui-schedule
+  disabled: true
+
+- id: ui-goal
+  disabled: true
+
+- id: ui-plan
+  disabled: true
+
+- id: ui-subagent
+  disabled: true
+
+- id: ui-agent-team
+  disabled: true
+
+- id: ui-workflow-run
+  disabled: true
+
+- id: ui-trajectory
+  disabled: true
+
+- id: ui-sidebar-terminal
+  disabled: true
+
+- id: ui-settings-shell
+  disabled: true
+
+- id: ui-settings-agent-loop
+  disabled: true
+
+- id: ui-settings-subagent
+  disabled: true
+
+- id: ui-settings-session-log
+  disabled: true
+
+- id: ui-settings-web-search
+  disabled: true
+
+- id: ui-plugin-manager
+  disabled: true
+
+- id: ui-connector-account
+  disabled: true
+
+- id: mcp-account
+  disabled: true
