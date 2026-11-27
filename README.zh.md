@@ -48,7 +48,7 @@ pnpm crush web
 
 先跑 `pnpm crush --profile crush` 进入陪伴模式——人格优先、微信式短回复。要完整开发能力（上游默认面）就用 `pnpm crush web`。
 
-数据存放在 `~/.crush`（可用 `CRUSH_HOME` 覆盖）。对话需要 `DEEPSEEK_API_KEY`（或根目录 `.env`）；模型层可插——默认 DeepSeek，`providers` 配置可接任意 OpenAI 兼容端点。npm 上的发布名仍属于上游 DeepSeek Harness，本 fork 从源码运行。
+数据存放在 `~/.crush`（可用 `CRUSH_HOME` 覆盖）。对话需要 `DEEPSEEK_API_KEY`（或根目录 `.env`）；模型层可插——默认 DeepSeek，`providers` 配置可接任意 OpenAI 兼容端点，设置 → 模型页面还能接更多（见下文）。npm 上的发布名仍属于上游 DeepSeek Harness，本 fork 从源码运行。
 
 ## crush profile 改了什么
 
@@ -79,6 +79,15 @@ ta:   看情况吧
 ```
 
 > 短气泡、真节奏，人格来自你自己的 `crushes/{slug}/SKILL.md`。喂的记忆越多，ta 记得的就越多的那些瞬间。
+
+## 🧠 模型随你换
+
+`crush` profile 默认调好了 DeepSeek API，但模型层是可插拔的——随时打开**设置 → 模型**（`Ctrl+,`）：
+
+- **第三方模型提供商**：内置目录里有 OpenAI、Anthropic、Google、Groq、Mistral、xAI、OpenRouter、Kimi 等。填入 API 密钥，下一次请求就能在输入框的模型选择器里看到它们。
+- **自定义模型 API**：任何兼容 OpenAI / Anthropic / Gemini 协议的接口都行——中转网关、vLLM，或者完全本地的服务：Ollama（`http://localhost:11434/v1`）和 LM Studio（`http://localhost:1234/v1`）按 OpenAI Chat Completions 协议接入即可，本地不需要密钥。
+
+密钥以只写方式存在本 profile 的凭据库里，也可以留给环境变量；增删路由不用重启就生效。人设跟着你选的模型走。
 
 ## 项目结构
 

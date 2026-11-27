@@ -48,7 +48,7 @@ pnpm crush web
 
 Start with `pnpm crush --profile crush` for companion mode — persona-first, short WeChat-style replies. Use `pnpm crush web` for the full development profile (upstream surface).
 
-State lives in `~/.crush` (override with `CRUSH_HOME`). `DEEPSEEK_API_KEY` (or a root `.env`) is required to talk to the model; the model layer is provider-pluggable — DeepSeek by default, any OpenAI-compatible endpoint through the `providers` config. The published npm package still belongs to upstream DeepSeek Harness; this fork runs from source.
+State lives in `~/.crush` (override with `CRUSH_HOME`). `DEEPSEEK_API_KEY` (or a root `.env`) is required to talk to the model; the model layer is provider-pluggable — DeepSeek by default, any OpenAI-compatible endpoint through the `providers` config, and more from the Settings → Models page (see below). The published npm package still belongs to upstream DeepSeek Harness; this fork runs from source.
 
 ## What the crush profile changes
 
@@ -79,6 +79,15 @@ ta:   看情况吧
 ```
 
 > Short bubbles, real cadence, and the persona comes from your own `crushes/{slug}/SKILL.md`. Feed it more memories and it remembers more of them.
+
+## 🧠 Bring your own model
+
+The `crush` profile ships tuned for the DeepSeek API, but the model layer is provider-pluggable — open **Settings → Models** (`Ctrl+,`) any time:
+
+- **Third-party providers** from the built-in catalog: OpenAI, Anthropic, Google, Groq, Mistral, xAI, OpenRouter, Kimi and more. Enter an API key and the models show up in the composer's model picker on the next request.
+- **Custom model APIs** for anything OpenAI-, Anthropic- or Gemini-compatible: relay gateways, vLLM, or fully local servers — Ollama (`http://localhost:11434/v1`) and LM Studio (`http://localhost:1234/v1`) connect as plain OpenAI Chat Completions routes, no key needed.
+
+Keys are stored write-only in the profile's credential store, or left to an environment variable; adding or removing a route takes effect without a restart. The companion persona rides whichever model you pick.
 
 ## Project layout
 
