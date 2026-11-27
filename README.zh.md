@@ -2,101 +2,120 @@
 
 [English](README.md) | 中文
 
-Crush Harness（`crush`）是一个开源的、人格优先（persona-first）的 agent harness（智能体框架）：它是 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（由 [DeepSeek AI](https://deepseek.com) 开发）的社区 fork，由 [xiaoheizi8](https://github.com/xiaoheizi8) 维护，并内置配套的 [crush-skills](https://github.com/xiaoheizi8/crush-skills) 陪伴人格技能。
+> *"再像 ta 的提示词，也要有人替它心跳。"*
 
-它构建于**一切皆插件**的架构之上，由 [Cordis](https://github.com/cordiverse/cordis) 驱动，其设计参见论文 [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512)。
+**crush 家族的心跳层——把暗恋蒸馏成技能之后，让这个 agent harness 把它们跑成一个真正会聊天的 ta：微信式连发、表情包、联网搜索，还有人格优先的系统提示词。**
 
-文档：[https://crush-harness.github.io/crush-harness/](https://crush-harness.github.io/crush-harness/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-24%2B-green.svg)](https://nodejs.org)
+[![pnpm](https://img.shields.io/badge/pnpm-11-f6923e.svg)](https://pnpm.io)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue.svg)](https://typescriptlang.org)
+[![Cordis](https://img.shields.io/badge/Cordis-everything%20is%20a%20plugin-8a2be2.svg)](https://github.com/cordiverse/cordis)
+[![DeepSeek](https://img.shields.io/badge/DeepSeek-chat-orange.svg)](https://www.deepseek.com/)
 
-## 开发者预览
+Crush Harness（`crush`）是 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（由 [DeepSeek AI](https://deepseek.com) 开发）的、人格优先的社区 fork，由 [xiaoheizi8](https://github.com/xiaoheizi8) 维护。它自带 `crush` profile——一个为 [crush-skills](https://github.com/xiaoheizi8/crush-skills) 生成的角色量身调校的陪伴 preset。
 
-Crush Harness 处于 _开发者预览_ 阶段，正在快速迭代。**未来将出现破坏兼容性的变更。**
+⚠️ **本项目仅用于个人情感分析与陪伴，不用于骚扰、跟踪或侵犯他人隐私。** 使用前先读[安全须知](SAFETY.zh.md)。
 
-运行本项目前，请阅读[安全说明](SAFETY.zh.md)。
+## 🏹 家族一览
 
-<a id="run"></a>
+| 项目 | 是什么 |
+|------|--------|
+| [crush-skills](https://github.com/xiaoheizi8/crush-skills) | 把聊天记录、照片和你的主观描述，蒸馏成一个真正像 ta 的 `SKILL.md`——会说话、会记得、会心动 |
+| [crush-cupid](https://github.com/xiaoheizi8/crush-cupid) | Java 全栈版（Web + 安卓）——把 ta 请进浏览器和手机，微信气泡、表情包、专属声线 |
+| **Crush Harness**（本仓库） | harness 本体——品牌与 preset 全面陪伴化，CLI / Web / 桌面共用同一个插件内核 |
 
-## 运行
-
-### 通过 `npm` 运行
-
-安装 `Node.js`，然后运行：
-
-```sh
-npx @deepseek-ai/dsh web
-```
-
-该命令默认会在 `http://127.0.0.1:3080` 启动 Web UI，本机启动时还会用默认浏览器打开页面。通过 SSH 启动时只打印宿主机 URL，因为本地转发地址由 SSH 客户端或编辑器持有。传入 `--no-open` 可仅运行服务器而不打开浏览器。详见 [Web UI 指南](docs/user/guide/index.zh.md)。
-
-<a id="run-from-source"></a>
-
-### 从源码运行
-
-如需从仓库源码运行：
+## 快速开始
 
 ```sh
 git clone https://github.com/xiaoheizi8/crush-harness.git
 cd crush-harness
 pnpm install
 pnpm run build
+
+pnpm crush --profile crush
+
 pnpm crush web
 ```
 
-`pnpm run build` 会准备仓库产物。`pnpm crush web` 会直接使用这些已构建产物，不会重新构建。
+先跑 `pnpm crush --profile crush` 进入陪伴模式——人格优先、微信式短回复。要完整开发能力（上游默认面）就用 `pnpm crush web`。
 
-启动 Crush 陪伴 profile（微信式短消息回复，以及内置的 `crush` agent preset）：
+数据存放在 `~/.crush`（可用 `CRUSH_HOME` 覆盖）。对话需要 `DEEPSEEK_API_KEY`（或根目录 `.env`）；模型层可插——默认 DeepSeek，`providers` 配置可接任意 OpenAI 兼容端点。npm 上的发布名仍属于上游 DeepSeek Harness，本 fork 从源码运行。
 
-```sh
-pnpm crush --profile crush
+## crush profile 改了什么
+
+一条命令，一次人格优先的启动。全部走补丁层——代码一行没删，开发特性只是没挂载。
+
+| 层面 | 默认 profile（`web`） | `crush` profile |
+|------|----------------------|-----------------|
+| 系统提示词 | 编程 agent 身份 | Crush 陪伴 persona：*「像发微信一样说话：短」* |
+| 输出节奏 | 长篇 markdown 大回答 | 短消息连发，不摆 markdown 阵，不说"作为 AI" |
+| 技能发现 | 通用 `skills/` 目录 | `crushes/{slug}/` 目录——把 crush-skills 生成的角色文件夹放进工作区或 `$CRUSH_HOME/crush-skills` 即可被认领 |
+| 工具面 | 计划模式、goal、todo、jobs、schedule、子代理、workflow、插件市场 | 文件、shell、联网搜索/抓取、问用户、压缩——只留陪伴该留的 |
+| preset 注册表 | `standard` | `crush` |
+
+这份「像」是可回归的：harness 支持无 key 的录制会话重放（`pnpm run test:snapshot`），把 persona 的模型可见文本逐字钉死——还原度是可校验的契约，不是玄学。
+
+## 大概是这样的对话
+
+```text
+You:  在吗
+ta:   在 怎么了
+      这个点找我 没好事
+You:  想你了行吧
+ta:   ...少来
+      作业写完了吗就在这想我
+You:  明天一起吃饭？
+ta:   看情况吧
+      你请的话可以考虑😏
 ```
 
-## 社区与支持
+> 短气泡、真节奏，人格来自你自己的 `crushes/{slug}/SKILL.md`。喂的记忆越多，ta 记得的就越多的那些瞬间。
 
-- 通过 [GitHub Discussions](https://github.com/xiaoheizi8/crush-harness/discussions) 提交反馈或 bug 报告。
-- 为你的插件仓库添加 [`crush-plugin`](https://github.com/topics/crush-plugin) 话题，便于被发现。
-- 欢迎加入 Crush Harness 企微群！扫描下方二维码填写入群问卷，小助手会定期发送入群邀请。
+## 项目结构
 
-<table>
-  <thead>
-    <tr>
-      <th align="center">入群问卷</th>
-      <th align="center">微信公众号</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center"><a href="https://trtgsjkv6r.feishu.cn/share/base/form/shrcnIt5twSVdLGD52KJBckGCgg"><img src="https://cdn.deepseek.com/harness/readme/community-wecom-survey.png" alt="Crush Harness 入群问卷二维码" width="180" height="180"></a></td>
-      <td align="center"><img src="https://cdn.deepseek.com/harness/readme/community-wechat-official-account.png" alt="Crush Harness 团队微信公众号二维码" width="180" height="180"></td>
-    </tr>
-  </tbody>
-</table>
+```text
+crush-harness/
+├── apps/                cli · web · desktop · api
+├── packages/
+│   ├── core/            agent loop · sessions · system prompt
+│   ├── bundle/          profile bundles — incl. the patch-only `crush` bundle
+│   ├── preset/          agent preset registry: standard / plan / crush
+│   ├── tool/            fs · bash · web · ask-user …
+│   └── skill/           skill-filesystem — crushes/{slug}/ discovery
+└── ~/.crush/
+    ├── profiles/        boot state per profile
+    └── crush-skills/    optional home for crushes/{slug}/ persona folders
+```
+
+## 安全边界
+
+1. **仅个人使用** —— 这是回望与陪伴，不是操控。
+2. **绝不联系真人** —— 模拟永远替代不了你自己开口的勇气。
+3. **隐私优先** —— 角色数据只留在本地 `CRUSH_HOME` 之下，不上传。
+4. **保持分寸** —— 当模拟的依恋开始替代真实的连接，请后退一步。
+5. **拒绝执念** —— persona 是你记忆的镜子，不是 ta 本人。
 
 ## 参与贡献
 
-参见 [CONTRIBUTING.md](CONTRIBUTING.zh.md)。
+见 [CONTRIBUTING.zh.md](CONTRIBUTING.zh.md)；agent 请遵循 [AGENTS.md](AGENTS.md)。重命名保留了内部兼容面（`@deepseek-ai/dsh-*` 包名、manifest 的 `dsh` 字段、`DEEPSEEK_API_KEY`）——Crush 品牌落在所有产品面：CLI 横幅、Web UI、桌面壳、`CRUSH_HOME`、`crush.cmd` 垫片与 `crush://` 协议。
 
-## 开发
+## 致谢
 
-请先阅读[开发指南](docs/development.zh.md)与[架构文档](docs/architecture.zh.md)。
+- [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) —— 上游 harness 与「一切皆插件」架构，由 [Cordis](https://github.com/cordiverse/cordis) 驱动
+- [同事.skill](https://github.com/titanwings/colleague-skill) —— 首创「把人蒸馏成 AI Skill」的双层架构
+- [前任.skill](https://github.com/therealXiaomanChu/ex-partner-skill) —— 把双层架构带进亲密关系
 
-`pnpm run dev:web` 会在一个终端里完成构建、启动，并在源码修改时重建 client bundle；`make help` 列出 Web 与 Desktop 对应的 Make target。完整表格见开发指南的「应用命令」一节。
-
-面向 agent：请遵循 [AGENTS.md](AGENTS.md)。
-
-## 引用
-
-```bibtex
-@misc{crush-harness2026,
-  title={Crush Harness: Everything is a Plugin},
-  author={DeepSeek-AI and xiaoheizi8},
-  year={2026},
-  publisher={GitHub},
-  howpublished={\url{https://github.com/xiaoheizi8/crush-harness}},
-}
-```
-
-## 许可证
+## License
 
 [MIT](LICENSE)
 
-第三方依赖及其许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+## Star History
+
+[![RepoStars](https://repostars.dev/api/embed?repo=xiaoheizi8/crush-harness)](https://repostars.dev/?repos=xiaoheizi8/crush-harness)
+
+---
+
+**愿你敢想，更敢说。**\
+**哪怕 Skill 里的 ta 永远秒回，也别忘了现实里那条删了三遍才发出去的「在吗」。**\
+*愿每一个 crush，最终都能成功 push 到现实的主分支。*
