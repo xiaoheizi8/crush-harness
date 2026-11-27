@@ -123,6 +123,10 @@ crush-harness/
 - [同事.skill](https://github.com/titanwings/colleague-skill) —— 首创「把人蒸馏成 AI Skill」的双层架构
 - [前任.skill](https://github.com/therealXiaomanChu/ex-partner-skill) —— 把双层架构带进亲密关系
 
+## 联系方式
+
+问题、反馈或合作——写信到 [spring_dev_ljw@163.com](mailto:spring_dev_ljw@163.com)。
+
 ## License
 
 [MIT](LICENSE)

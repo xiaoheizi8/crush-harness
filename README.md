@@ -123,6 +123,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md); agents follow [AGENTS.md](AGENTS.md). Th
 - [同事.skill](https://github.com/titanwings/colleague-skill) — the original "distill a person into a skill" double-layer design
 - [前任.skill](https://github.com/therealXiaomanChu/ex-partner-skill) — moving that design into intimate relationships
 
+## Contact
+
+Questions, feedback, or collaboration — reach me at [spring_dev_ljw@163.com](mailto:spring_dev_ljw@163.com).
+
 ## License
 
 [MIT](LICENSE)
