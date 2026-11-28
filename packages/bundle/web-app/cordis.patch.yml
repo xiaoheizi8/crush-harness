@@ -141,6 +141,11 @@
     - id: schedule
       name: '@deepseek-ai/dsh-schedule'
 
+    # Cross-session stats: folds durable Session logs into the report the
+    # Insights page renders, counts and timings only.
+    - id: session-report
+      name: '@deepseek-ai/dsh-session-report'
+
     # Configuration-surface reads and writes over Typert Remote. Each method
     # reports an actionable error when its settings-domain provider is absent.
     - id: ui-settings-account
@@ -470,6 +475,10 @@
     # service mounted above.
     - id: ui-schedule
       name: '@deepseek-ai/dsh-client-ui-schedule'
+
+    # Cross-session Insights page over the session-report Remote mounted above.
+    - id: ui-stats
+      name: '@deepseek-ai/dsh-client-ui-stats'
 
     # Session panel: the header toggle and the floating panel over the main
     # Conversation body, with the Environment section other plugins extend.
