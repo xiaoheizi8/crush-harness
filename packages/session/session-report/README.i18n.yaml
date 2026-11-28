@@ -1,0 +1,55 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/session/session-report/README.md
+/:
+  en: 345da5799ab427e7
+  zh: 0b60bdaa5e2079a6
+/deepseek-ai-dsh-session-report:
+  en: 75c3845f36ed6e5b
+  zh: bc24832482bdb125
+/deepseek-ai-dsh-session-report/summary:
+  en: 5238ed67fb90fc1a
+  zh: e647e2ef965b70e9
+/deepseek-ai-dsh-session-report/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 681d42329c5b9ef6
+/deepseek-ai-dsh-session-report/use-this-package:
+  en: bf351a0dd453beb0
+  zh: 4353bcd51cb36bc8
+/deepseek-ai-dsh-session-report/use-this-package/composition:
+  en: 1ff253c3946b4ebe
+  zh: 103f66630a01e5f8
+/deepseek-ai-dsh-session-report/use-this-package/what-the-figures-mean:
+  en: b6101dc22c7e268c
+  zh: c739b4bd40eceb5f
+/deepseek-ai-dsh-session-report/use-this-package/failures-and-recovery:
+  en: eb696b618a0e2a1a
+  zh: ce73c7742050113b
+/deepseek-ai-dsh-session-report/understand-the-implementation:
+  en: 5ff52cd012b71778
+  zh: d243906675f607a1
+/deepseek-ai-dsh-session-report/understand-the-implementation/design-concept:
+  en: 8b7c2b04d873ab18
+  zh: 62d225a495414133
+/deepseek-ai-dsh-session-report/understand-the-implementation/source-map:
+  en: 375b141efec33e16
+  zh: 826b1e7903550efa
+/deepseek-ai-dsh-session-report/understand-the-implementation/fold-rules:
+  en: 7b177b7dfcb1f6c5
+  zh: dfb9d643f77394e7
+/deepseek-ai-dsh-session-report/further-exploration:
+  en: 8e7ea701dbf26ec3
+  zh: 700cf3ec32a978f4
+/deepseek-ai-dsh-session-report/model-experience:
+  en: 8c21bc2635d81588
+  zh: 3886ca60b9d8ac5e
+/deepseek-ai-dsh-session-report/model-experience/kv-cache-effect:
+  en: 47f982e326fe77fd
+  zh: 275b2ef7eec3ab19
+/deepseek-ai-dsh-session-report/known-limitations-and-deferred-work:
+  en: 3a379379ae82ab07
+  zh: 06268633bc15c915
+/deepseek-ai-dsh-session-report/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: b6f9633a53ccd347

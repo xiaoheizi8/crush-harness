@@ -71,6 +71,12 @@ The group covers durable storage (persistence seam, backends, checkpoint policy)
 | [`session-telemetry/`](session-telemetry/README.md) | Captures session activity and hands records to a configured reporting backend | `ctx.sessionTelemetry` |
 | [`session-telemetry-otel/`](session-telemetry-otel/README.md) | Delivers telemetry through OpenTelemetry logs in `FEEDBACK_ONLY` or `DISABLED` mode | registers on `ctx.sessionTelemetry` |
 
+### Reporting
+
+| Package | Role | ctx key |
+|---|---|---|
+| [`session-report/`](session-report/README.md) | Folds stored session logs into a cross-session activity, usage, and latency report and a self-contained HTML rendering | `ctx.sessionReport` |
+
 Only one title provider may register at a time; without one, the title service keeps its deterministic fallback. The subsystem pages below are the backend-neutral references for each family.
 
 -----

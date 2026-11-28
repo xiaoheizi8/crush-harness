@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Stats profile",
+    "description": "Fold stored sessions into a local activity, usage, and latency report — a self-contained HTML file or raw JSON — and exit."
+  }
+}

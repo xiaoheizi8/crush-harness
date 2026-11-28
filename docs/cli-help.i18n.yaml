@@ -9,26 +9,29 @@
   en: 597f201e0b46afd2
   zh: 098d555fb1df796a
 /crush-cli-help/contents:
-  en: 84f3b4d6a0427f0d
-  zh: 1f68d5d8f1be2718
+  en: 075da69418602343
+  zh: 6268ea938fb26223
 /crush-cli-help/crush:
-  en: 51033514eda96ac6
-  zh: 82729b1626874858
+  en: 44a20323d34a28d4
+  zh: 15dfa660b02df9c6
 /crush-cli-help/crush-plugin:
-  en: e4c545896745d188
-  zh: 112f7c72440a4290
+  en: 98bf26228e8188ec
+  zh: 393962a45dece20e
 /crush-cli-help/crush-acp:
-  en: 030b30fea62114c2
-  zh: 640abe0dad52b73d
+  en: 042efb1ac4deffb9
+  zh: 199a3063bfa54e9e
+/crush-cli-help/crush-crush:
+  en: 848afb0bb4e16512
+  zh: bb8f7d733e1ad906
 /crush-cli-help/crush-headless:
-  en: 389957adef9547c8
-  zh: 6f45017cf495b610
+  en: 63bd57929574d2e8
+  zh: cbeea82a2c0c0a90
 /crush-cli-help/crush-sdk:
-  en: 14d3e35739774fcb
-  zh: 9f2dce94224a8e11
+  en: 011bebe2733a719a
+  zh: 328f641453383070
 /crush-cli-help/crush-sdk-minimal:
-  en: 3931937a8c1b2e9a
-  zh: 328d735063910c07
-/crush-cli-help/crush-web:
-  en: fad1a73a9fe87b48
-  zh: fe0d232cb640fa5c
+  en: 48aedd92f73129c3
+  zh: 9aadbfca2b0170bf
+/crush-cli-help/crush-stats:
+  en: 32646bad8d380533
+  zh: a62b1028235df3cc

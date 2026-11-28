@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session report",
+    "description": "Folds stored session logs into a cross-session activity, usage, and latency report for the stats page and the stats command."
+  }
+}

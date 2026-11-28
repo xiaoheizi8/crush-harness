@@ -30,8 +30,11 @@
   en: 81245e5ca5f8b773
   zh: 0abee7434238c342
 /session-durable-session-data-plane/packages/telemetry:
-  en: e0edfc0566463495
-  zh: 4af9904d7ba97d97
+  en: ddda79bf96dccad8
+  zh: ecdd4eb1e9478eac
+/session-durable-session-data-plane/packages/reporting:
+  en: 992ed3bac9454fc2
+  zh: 00c8ddc520b3b89b
 /session-durable-session-data-plane/related-documentation:
   en: 9380a0278b1453e8
   zh: 6cf3e8d1e5e9f27a

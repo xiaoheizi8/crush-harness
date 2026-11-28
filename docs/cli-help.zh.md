@@ -12,12 +12,13 @@
 ## 目录
 
 - [`crush`](#crush)
-- [`crush plugin`](#dsh-plugin)
-- [`crush acp`](#dsh-acp)
-- [`crush headless`](#dsh-headless)
-- [`crush sdk`](#dsh-sdk)
-- [`crush sdk-minimal`](#dsh-sdk-minimal)
-- [`crush web`](#dsh-web)
+- [`crush plugin`](#crush-plugin)
+- [`crush acp`](#crush-acp)
+- [`crush crush`](#crush-crush)
+- [`crush headless`](#crush-headless)
+- [`crush sdk`](#crush-sdk)
+- [`crush sdk-minimal`](#crush-sdk-minimal)
+- [`crush stats`](#crush-stats)
 
 <a id="crush"></a>
 ## `crush`
@@ -53,6 +54,7 @@ Examples:
   crush rescue --from-default-profile web
                                             recreate rescue from the shipped web template, then boot it
   crush headless "run the tests"              answer one task, print the result, and exit
+  crush stats                                 fold stored sessions into a local HTML stats report and exit
   crush tui --patch ./extra.yml               boot a custom profile with one extra overlay
   crush tui --resume <session>                arguments after the launcher flags reach the app
   crush web --help                            the web app's own flags and help
@@ -60,7 +62,7 @@ Examples:
 
 ```
 
-<a id="dsh-plugin"></a>
+<a id="crush-plugin"></a>
 ## `crush plugin`
 
 调用方式: `crush plugin --help`
@@ -81,7 +83,7 @@ Options:
   -h, --help        show this help
 ```
 
-<a id="dsh-acp"></a>
+<a id="crush-acp"></a>
 ## `crush acp`
 
 调用方式: `crush acp --help`, `crush --profile acp --help`
@@ -99,7 +101,47 @@ Example:
 
 ```
 
-<a id="dsh-headless"></a>
+<a id="crush-crush"></a>
+## `crush crush`
+
+调用方式: `crush crush --help`, `crush --profile crush --help`, `crush web --help`, `crush --profile web --help`
+
+```text
+Usage: crush --profile web [options]
+
+Serve the Crush Harness browser UI.
+
+Options:
+  --host <host>                  bind address: one concrete IPv4 or IPv6 literal
+                                 of a local interface; wildcard addresses are
+                                 rejected
+  --no-open                      do not open the Web UI in the default browser
+  --port <port>                  listen port; pass 0 to let the OS pick a free
+                                 one
+  --public-url <url>             advertise this HTTP(S) root in the printed,
+                                 opened, runtime-context, and CRUSH_WEB_URL
+                                 forms; grants no trust
+  --trusted-host <authority...>  extra authority the /api browser-trust fence
+                                 accepts (host or host:port; repeatable)
+  --tls-cert <file>              PEM server certificate chain; requires
+                                 --tls-key
+  --tls-key <file>               unencrypted PEM private key; requires
+                                 --tls-cert
+  -h, --help                     show this help
+
+Examples:
+  crush --profile web                          serve on the composed host and port
+  crush --profile web --no-open                serve without opening a browser
+  crush --profile web --port 8080              serve on another port
+  crush --profile web --host 10.0.0.7          bind one local interface address
+  crush --profile web --public-url https://app.example/ui/ --trusted-host app.example
+                                             advertise a prefix-stripping HTTPS proxy entry and admit its authority
+  crush --profile web --tls-cert ./server-chain.pem --tls-key ./server-key.pem
+                                             serve HTTPS with an existing certificate and key
+
+```
+
+<a id="crush-headless"></a>
 ## `crush headless`
 
 调用方式: `crush headless --help`, `crush --profile headless --help`
@@ -136,7 +178,7 @@ Examples:
 
 ```
 
-<a id="dsh-sdk"></a>
+<a id="crush-sdk"></a>
 ## `crush sdk`
 
 调用方式: `crush sdk --help`, `crush --profile sdk --help`
@@ -154,7 +196,7 @@ Example:
 
 ```
 
-<a id="dsh-sdk-minimal"></a>
+<a id="crush-sdk-minimal"></a>
 ## `crush sdk-minimal`
 
 调用方式: `crush sdk-minimal --help`, `crush --profile sdk-minimal --help`
@@ -172,42 +214,27 @@ Example:
 
 ```
 
-<a id="dsh-web"></a>
-## `crush web`
+<a id="crush-stats"></a>
+## `crush stats`
 
-调用方式: `crush web --help`, `crush --profile web --help`
+调用方式: `crush stats --help`, `crush --profile stats --help`
 
 ```text
-Usage: crush --profile web [options]
+Usage: crush --profile stats [options]
 
-Serve the Crush Harness browser UI.
+Fold stored sessions into a local activity, usage, and latency report and exit.
 
 Options:
-  --host <host>                  bind address: one concrete IPv4 or IPv6 literal
-                                 of a local interface; wildcard addresses are
-                                 rejected
-  --no-open                      do not open the Web UI in the default browser
-  --port <port>                  listen port; pass 0 to let the OS pick a free
-                                 one
-  --public-url <url>             advertise this HTTP(S) root in the printed,
-                                 opened, runtime-context, and CRUSH_WEB_URL forms;
-                                 grants no trust
-  --trusted-host <authority...>  extra authority the /api browser-trust fence
-                                 accepts (host or host:port; repeatable)
-  --tls-cert <file>              PEM server certificate chain; requires
-                                 --tls-key
-  --tls-key <file>               unencrypted PEM private key; requires
-                                 --tls-cert
-  -h, --help                     show this help
+  --out <path>  write the report to this file; a relative path resolves against
+                the working directory
+  --json        write the raw report JSON instead of the HTML document
+  -h, --help    show this help
 
 Examples:
-  crush --profile web                          serve on the composed host and port
-  crush --profile web --no-open                serve without opening a browser
-  crush --profile web --port 8080              serve on another port
-  crush --profile web --host 10.0.0.7          bind one local interface address
-  crush --profile web --public-url https://app.example/ui/ --trusted-host app.example
-                                             advertise a prefix-stripping HTTPS proxy entry and admit its authority
-  crush --profile web --tls-cert ./server-chain.pem --tls-key ./server-key.pem
-                                             serve HTTPS with an existing certificate and key
+  crush --profile stats                      write crush-stats.html into the working directory
+  crush --profile stats --out report.html    write the HTML report to the named file
+  crush --profile stats --json --out -       print the raw report JSON to stdout
 
+Privacy: the report contains counts, timestamps, and model names only —
+never message content.
 ```

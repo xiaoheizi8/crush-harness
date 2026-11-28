@@ -93,6 +93,7 @@ Examples:
   crush rescue --from-default-profile web
                                             recreate rescue from the shipped web template, then boot it
   crush headless "run the tests"              answer one task, print the result, and exit
+  crush stats                                 fold stored sessions into a local HTML stats report and exit
   crush tui --patch ./extra.yml               boot a custom profile with one extra overlay
   crush tui --resume <session>                arguments after the launcher flags reach the app
   crush web --help                            the web app's own flags and help

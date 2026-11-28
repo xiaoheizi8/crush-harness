@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Perfil de estatísticas",
+    "description": "Resume as sessões armazenadas em um relatório local de atividade, uso e latência — um arquivo HTML autônomo ou JSON bruto — e sai."
+  }
+}

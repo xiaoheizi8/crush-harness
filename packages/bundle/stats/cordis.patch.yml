@@ -1,0 +1,34 @@
+# The dsh-stats bundle patch: a one-shot report over dsh-base.
+# It mounts no Host, HTTP server, Web runtime, or browser plugin. The
+# stats-startup plugin parses `crush --profile stats` options, the
+# session-report row folds stored logs on demand, and the runner writes one
+# self-contained HTML or JSON file, then requests exit through the launcher's
+# appExit.
+
+- insert:
+    - id: stats-startup
+      name: '@deepseek-ai/dsh-stats/startup'
+
+    # Provides ctx.sessionReport for the runner below.
+    - name: '@deepseek-ai/dsh-session-report'
+
+    # Reads its output options from the ordinary statsStartup provider.
+    - id: stats-runner
+      name: '@deepseek-ai/dsh-stats'
+      inject: [statsStartup]
+      config:
+        out: !!js ctx.statsStartup.out
+        json: !!js ctx.statsStartup.json
+
+- id: hmr
+  disabled: true
+
+# One-shot jobs use launch-time credentials instead of the interactive store.
+- id: credentials
+  disabled: true
+
+- id: authorization
+  disabled: true
+
+- id: deepseek-account
+  disabled: true
