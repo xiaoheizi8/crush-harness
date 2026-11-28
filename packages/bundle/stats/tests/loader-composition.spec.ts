@@ -75,6 +75,7 @@ function boot(args: readonly string[]): Promise<{ ctx: Context; exits: number[] 
               exits.push(code)
               resolveBoot({ ctx, exits })
             }) as never)
+            return () => {}
           })
           ctx.provide('sessionPersistence', {
             async list() {

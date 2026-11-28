@@ -96,7 +96,7 @@ function mount(load: StatsPageProps['load']) {
   const props: StatsPageProps = {
     load,
     t: makeTranslate(en),
-    usePanelInfo: select => select({ activePanelId: 'stats' }),
+    usePanelInfo: select => select({ activePanelId: null }),
   } as StatsPageProps
   const view = render(<StatsPage {...props} />)
   return view

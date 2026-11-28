@@ -39,7 +39,7 @@ describe('renderReportHtml', () => {
   })
 
   it('escapes closing tags in embedded data so the payload cannot break out of the script', () => {
-    const hostile = { ...base, sessions: [{ ...base.sessions[0], models: [{ provider: '</script><b>', model: 'x', calls: 1 }] }] }
+    const hostile = { ...base, sessions: [{ ...base.sessions[0]!, models: [{ provider: '</script><b>', model: 'x', calls: 1 }] }] }
     const html = renderReportHtml(hostile)
     expect(html).not.toContain('</script><b>')
     expect(html).toContain('<\\/script><b>')

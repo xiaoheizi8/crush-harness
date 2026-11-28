@@ -82,14 +82,14 @@ describe('real Loader composition', () => {
 
     const report = await loaded.sessionReport.collect()
     expect(report.totals).toMatchObject({ sessions: 1, unreadable: 0, turns: 1, userMessages: 1, assistantMessages: 1, llmCalls: 1 })
-    expect(report.sessions[0].models).toEqual([{ provider: 'p', model: 'm', calls: 1 }])
+    expect(report.sessions[0]!.models).toEqual([{ provider: 'p', model: 'm', calls: 1 }])
 
     const readsAfterFirst = store.reads
     await loaded.sessionReport.collect()
     expect(store.reads).toBe(readsAfterFirst)
 
-    store.sessions[0].events = [...turnEvents, ev('turn/start', 3000, { turn: 2 })]
-    store.sessions[0].revision = 2
+    store.sessions[0]!.events = [...turnEvents, ev('turn/start', 3000, { turn: 2 })]
+    store.sessions[0]!.revision = 2
     const refreshed = await loaded.sessionReport.collect()
     expect(refreshed.totals.turns).toBe(2)
     expect(store.reads).toBe(readsAfterFirst + 1)

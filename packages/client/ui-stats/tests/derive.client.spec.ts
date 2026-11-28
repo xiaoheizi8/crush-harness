@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { deriveStats, trendBuckets } from '../src/client/derive.ts'
+import { deriveStats, trendBuckets, type StatsDayView } from '../src/client/derive.ts'
 import type { SessionReportData, SessionReportDay, SessionReportSession } from '@deepseek-ai/dsh-session-report/types'
 
 const DAY_MS = 86_400_000
@@ -144,8 +144,8 @@ describe('deriveStats', () => {
 
 describe('trendBuckets', () => {
   it('keeps one bucket per day within the cap', () => {
-    const days: SessionReportDay[] = Array.from({ length: 5 }, (_, index) => ({
-      date: `2026-11-2${index}`, userMessages: 1, assistantMessages: 2, outputTokens: 0,
+    const days: StatsDayView[] = Array.from({ length: 5 }, (_, index) => ({
+      date: `2026-11-2${index}`, userMessages: 1, assistantMessages: 2, total: 3, outputTokens: 0,
     }))
     const buckets = trendBuckets(days)
     expect(buckets).toHaveLength(5)
@@ -154,10 +154,11 @@ describe('trendBuckets', () => {
 
   it('merges days into weekly buckets past the cap', () => {
     const start = Date.UTC(2026, 3, 6)
-    const days: SessionReportDay[] = Array.from({ length: 140 }, (_, index) => ({
+    const days: StatsDayView[] = Array.from({ length: 140 }, (_, index) => ({
       date: new Date(start + index * DAY_MS).toISOString().slice(0, 10),
       userMessages: 1,
       assistantMessages: 0,
+      total: 1,
       outputTokens: 0,
     }))
     const buckets = trendBuckets(days)
