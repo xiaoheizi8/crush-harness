@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/bundle/stats/README.md
 /:
-  en: 0842ce53cd8a3387
-  zh: 13cb528bb50fc5a9
+  en: bee78a62c7ea3833
+  zh: 98e5bd458e3de26f
 /deepseek-ai-dsh-stats:
   en: 0585ef5f8cb1e8f6
   zh: 73e3b1398661757d
 /deepseek-ai-dsh-stats/summary:
   en: 071df1a6173b2899
-  zh: 8b00cc407cefeb6e
+  zh: 4f55540a6ad21700
 /deepseek-ai-dsh-stats/table-of-contents:
   en: d152484eb41ac6b4
   zh: 681d42329c5b9ef6
@@ -27,8 +27,8 @@
   en: 33970884f351af2f
   zh: e80d66c55f6e420c
 /deepseek-ai-dsh-stats/understand-the-implementation/source-map:
-  en: 2af62dbc5f911e54
-  zh: 588be8738578b706
+  en: 38d87cd229615cc0
+  zh: 6dc2f5b055e331a3
 /deepseek-ai-dsh-stats/understand-the-implementation/behavior-notes:
   en: 818d1129220fbf2f
   zh: 8a64fde20aa99862
@@ -46,4 +46,4 @@
   zh: d8442351800c1a81
 /deepseek-ai-dsh-stats/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
-  zh: b6f9633a53ccd347
+  zh: e88aeb617ffb74ea

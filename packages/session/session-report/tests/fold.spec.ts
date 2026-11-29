@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import { brandNumber, brandString } from '@deepseek-ai/dsh-brand'
 import type { SessionEvent, SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import { foldReport, foldSession } from '../src/fold.ts'
+import { foldReport, foldSession, SessionFoldBuilder } from '../src/fold.ts'
 
 /** Build one event envelope; the fold reads only `type`, `time`, and `data`. */
 function ev(type: SessionEvent['type'], time: number, data: unknown): SessionEvent {
@@ -164,5 +164,28 @@ describe('foldReport', () => {
     const newer = foldSession({ id: sid('new'), createdAt: 2000 }, [], 'UTC')
     const report = foldReport([older, newer], { generatedAt: 3000, timeZone: 'UTC' })
     expect(report.sessions.map(s => s.id)).toEqual(['new', 'old'])
+  })
+})
+
+describe('SessionFoldBuilder', () => {
+  it('resumes a split fold to identical figures and detaches finished snapshots', () => {
+    const events = [
+      ev('turn/start', 1000, { turn: 1 }),
+      user(1100),
+      injected(1150),
+      ev('step/start', 1180, { turn: 1, step: 1 }),
+      assistant(2000, { inputTokens: 10, outputTokens: 5 }),
+      ev('tool/call', 2100, { turn: 1, step: 1, callId: 'c1', name: 'pwsh', arguments: {} }),
+      ev('tool/result', 2300, { message: { role: 'tool', id: 't', content: [], isError: true, source: { kind: 'tool', callId: 'c1' } } }),
+    ]
+    const header = { id: sid('s1'), createdAt: 900 }
+    const whole = foldSession(header, events, 'UTC')
+    const builder = new SessionFoldBuilder(header, 'UTC')
+    builder.apply(events.slice(0, 5))
+    const mid = builder.finish()
+    const midText = JSON.stringify(mid)
+    builder.apply(events.slice(5))
+    expect(JSON.stringify(mid)).toBe(midText)
+    expect(builder.finish()).toEqual(whole)
   })
 })

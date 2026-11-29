@@ -1,13 +1,13 @@
 ---
 description: "统计 profile：把本地会话折叠为一份互动、用量与延迟报告文件后退出，供不想打开 GUI 的人直接拿数字。"
-kind: "package-reference"
+kind: "package-bundle"
 ---
 
 # @deepseek-ai/dsh-stats
 
 [English](README.md) | 中文
 
-## 摘要
+## 概述
 
 `crush stats` 把本机所有本地会话折叠成一份报告并写出文件：默认是带动态图表的自包含 HTML 文档，加 `--json` 则输出原始 JSON。数据来自 `@deepseek-ai/dsh-session-report`，它只读取事件类型、时间戳、来源种类与模型标识——报告里不会出现任何消息内容。进程不开端口，也不留下任何在跑的东西。
 
@@ -62,7 +62,8 @@ kind: "package-reference"
 | 文件 | 职责 |
 |---|---|
 | [`src/startup.ts`](src/startup.ts) | 本应用的 commander 定义；提供 `statsStartup` |
-| [`src/index.ts`](src/index.ts) | 运行器：收集、渲染、写出、退出 |
+| [`src/index.ts`](src/index.ts) | 函数插件入口：配置 schema 与运行器挂载 |
+| [`src/runner.ts`](src/runner.ts) | 具体操作：收集、渲染、写出、退出 |
 | [`cordis.patch.yml`](cordis.patch.yml) | profile 层：startup、session-report、runner；禁用 HMR、凭据、授权与账号行 |
 
 ### 行为说明
@@ -101,7 +102,7 @@ kind: "package-reference"
 - **主机本地时区**——日历数字跟随执行命令的机器，与 GUI 页面的数据源服务一致。
 
 <a id="dev-note"></a>
-### 开发笔记
+### 开发备注
 
 <details>
 <summary>维护者工作上下文——点击展开</summary>

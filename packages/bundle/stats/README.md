@@ -1,6 +1,6 @@
 ---
 description: "The stats profile: folds stored sessions into a local activity, usage, and latency report file and exits, for anyone who wants the numbers without opening the GUI."
-kind: "package-reference"
+kind: "package-bundle"
 ---
 
 # @deepseek-ai/dsh-stats
@@ -62,7 +62,8 @@ This section explains how the rows compose; the report figures themselves belong
 | File | Role |
 |---|---|
 | [`src/startup.ts`](src/startup.ts) | commander definition for this app; provides `statsStartup` |
-| [`src/index.ts`](src/index.ts) | The runner: collect, render, write, exit |
+| [`src/index.ts`](src/index.ts) | Function plugin entry: config schema and the runner mount |
+| [`src/runner.ts`](src/runner.ts) | The operation: collect, render, write, exit |
 | [`cordis.patch.yml`](cordis.patch.yml) | The profile layer: startup, session-report, runner; disables HMR, credentials, authorization, and account rows |
 
 ### Behavior notes

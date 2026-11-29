@@ -10,31 +10,34 @@
   zh: bc24832482bdb125
 /deepseek-ai-dsh-session-report/summary:
   en: 5238ed67fb90fc1a
-  zh: e647e2ef965b70e9
+  zh: ec5891718b23e818
 /deepseek-ai-dsh-session-report/table-of-contents:
   en: d152484eb41ac6b4
-  zh: 681d42329c5b9ef6
+  zh: 9f0336825ccdaacd
 /deepseek-ai-dsh-session-report/use-this-package:
   en: bf351a0dd453beb0
   zh: 4353bcd51cb36bc8
 /deepseek-ai-dsh-session-report/use-this-package/composition:
   en: 1ff253c3946b4ebe
   zh: 103f66630a01e5f8
+/deepseek-ai-dsh-session-report/use-this-package/configuration:
+  en: 0204a302d54c47d5
+  zh: 41096154f38a8be5
 /deepseek-ai-dsh-session-report/use-this-package/what-the-figures-mean:
   en: b6101dc22c7e268c
   zh: c739b4bd40eceb5f
 /deepseek-ai-dsh-session-report/use-this-package/failures-and-recovery:
-  en: eb696b618a0e2a1a
-  zh: ce73c7742050113b
+  en: aee69955044a761a
+  zh: db9a68af2c984eb3
 /deepseek-ai-dsh-session-report/understand-the-implementation:
   en: 5ff52cd012b71778
   zh: d243906675f607a1
 /deepseek-ai-dsh-session-report/understand-the-implementation/design-concept:
-  en: 8b7c2b04d873ab18
-  zh: 62d225a495414133
+  en: 91cf87dedf7a5d21
+  zh: c4638d14807e02f1
 /deepseek-ai-dsh-session-report/understand-the-implementation/source-map:
-  en: 375b141efec33e16
-  zh: 826b1e7903550efa
+  en: fbb4a70a59d4a9e1
+  zh: 68fe10e5f9676060
 /deepseek-ai-dsh-session-report/understand-the-implementation/fold-rules:
   en: 7b177b7dfcb1f6c5
   zh: dfb9d643f77394e7
@@ -48,8 +51,8 @@
   en: 47f982e326fe77fd
   zh: 275b2ef7eec3ab19
 /deepseek-ai-dsh-session-report/known-limitations-and-deferred-work:
-  en: 3a379379ae82ab07
-  zh: 06268633bc15c915
+  en: 9b70d494cbc04a5e
+  zh: db94d52830b8340c
 /deepseek-ai-dsh-session-report/known-limitations-and-deferred-work/dev-note:
-  en: e67f633dc6fe7773
-  zh: b6f9633a53ccd347
+  en: 3e0f8a028e3738c0
+  zh: 62fc51fdeff65657

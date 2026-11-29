@@ -21,7 +21,7 @@ This plan tracks the upgrade work for the `crush-harness` fork beyond the upstre
 | CLI | `crush stats --out/--json` writes a self-contained dynamic HTML report or raw JSON; e2e verified on real data |
 | GUI | `@deepseek-ai/dsh-client-ui-stats` sidebar page with eight-locale copy, range tabs, heatmap, trend, hour, weekday, model, and token-flow charts; 13 passing tests |
 | Stats closure | REAL-composition mount spec (6 tests) landed; browser verification against real history passed — copy, ranges, figures, and hover tooltips all render, with two cosmetic defects deferred to M3 item 5 |
-| Quality | Full `pnpm run typecheck` (5 aggregates), staged lint, whitespace, and translation-pairing gates pass at `0d7c57a8` |
+| Quality | Full `pnpm run typecheck` (5 aggregates), staged lint, whitespace, and translation-pairing gates pass on the M1 closure state |
 
 ## Milestone M1 — Stats Feature Closure
 
@@ -42,6 +42,8 @@ The fold currently re-reads and re-parses an entire session log whenever its sto
 3. **Memory ceiling.** Prove collection stays bounded on a synthetic history of at least 200 sessions; add the measurement to the expected-output suite.
 
 Acceptance: before/after timings recorded in the package README dev note; the privacy invariant re-verified against the new read path.
+
+Status (2026-11-29): items 1–3 landed at the report layer. `SessionFoldBuilder` resumes each session's fold from the cached event count (`handle.read(applied)`), `foldConcurrency` is a validated class-plugin `Config` field with order-stable merging, and the per-builder `CalendarProjector` cut the cold 200-session collect from 4.6 s to 0.12 s. The README dev note carries the measurement card; the composition spec proves zero warm reads, tail-only resumes, eviction, zone invalidation, and the 200-session bound. Deferred: the JSONL backend still decodes whole logs before slicing, so physical frame-boundary read resume and the process-level memory entry in the expected-output suite remain open.
 
 ## Milestone M3 — Stats Surface Enhancements
 

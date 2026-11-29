@@ -34,6 +34,18 @@ Mount the plugin in any composition that has a session persistence backend. Cons
 - name: '@deepseek-ai/dsh-session-report'
 ```
 
+### Configuration
+
+```yaml
+- name: '@deepseek-ai/dsh-session-report'
+  config:
+    foldConcurrency: 4
+```
+
+| Field | Meaning |
+|---|---|
+| `foldConcurrency` | Sessions one `collect()` opens and folds concurrently (default `4`, allowed `1`–`64`); merged results keep listing order regardless of completion order |
+
 ### What the figures mean
 
 | Field | Meaning |
@@ -48,7 +60,7 @@ Mount the plugin in any composition that has a session persistence backend. Cons
 
 ### Failures and recovery
 
-A session whose log cannot be opened or read is counted in `totals.unreadable` and logged; the report still serves the readable remainder. `collect()` caches each session's fold by storage revision, so unchanged sessions cost no reads.
+A session whose log cannot be opened or read is counted in `totals.unreadable` and logged; the report still serves the readable remainder. `collect()` caches each session's resumable fold at the storage revision: unchanged sessions cost no reads, and a session whose revision grew re-reads only the events appended since the cached prefix — relying on the persistence guarantee that committed events are never rewritten. A cache entry whose storage revision, session listing, or host time zone changed is rebuilt from the log head; entries for sessions no longer listed are dropped.
 
 -----
 
@@ -62,14 +74,14 @@ This section explains the fold behind the figures; the observable behavior is fu
 
 ### Design concept
 
-The report is a pure fold over committed session events, reusing the `sessionStats` timing definitions (step boundaries, first stream record, callId pairing) so page, file, and projection figures agree. Calendar bucketing goes through `Intl.DateTimeFormat` in one named IANA zone, so host-local days, hours, and weekdays match what the user's clock shows.
+The report is a pure fold over committed session events, reusing the `sessionStats` timing definitions (step boundaries, first stream record, callId pairing) so page, file, and projection figures agree. Calendar bucketing goes through `Intl.DateTimeFormat` in one named IANA zone, so host-local days, hours, and weekdays match what the user's clock shows; each `SessionFoldBuilder` owns one `CalendarProjector` whose formatters are constructed once and reused for every event. A builder accumulates counters and bucket maps only, so its cached state between collects stays small and never retains events.
 
 ### Source map
 
 | File | Role |
 |---|---|
-| [`src/index.ts`](src/index.ts) | The `SessionReport` Remote service: list, revision cache, fold, and unreadable counting |
-| [`src/fold.ts`](src/fold.ts) | Pure per-session fold and whole-report merge |
+| [`src/index.ts`](src/index.ts) | The `SessionReport` Remote service: list, resumable-fold cache, bounded concurrent collect, and unreadable counting |
+| [`src/fold.ts`](src/fold.ts) | Resumable per-session `SessionFoldBuilder` and the pure whole-report merge |
 | [`src/types.ts`](src/types.ts) | One home of the report field types |
 | [`src/report-html.ts`](src/report-html.ts) | Self-contained HTML renderer: embedded JSON, vanilla-JS charts, range tabs, tooltips |
 
@@ -107,7 +119,7 @@ None; the package never assembles or sends provider requests.
 
 These limits define what the figures describe and when they are absent. They are current package constraints.
 
-- **Cold folds read whole logs** — the first collect after a revision change decompresses and parses that session's complete log; projection-cache-accelerated reads are deferred.
+- **Backend re-decodes the whole log per revision change** — the report re-folds only the appended tail, but a persistence backend's `read(offset)` still decodes and parses the complete file before slicing it; frame-resumable decoding is deferred storage-backend work.
 - **Host-local time zone** — calendar buckets use the host's resolved IANA zone; a report rendered on another machine keeps the zone it was folded in.
 - **Unreadable logs are counted, not explained** — `totals.unreadable` says how many logs failed; the per-session reason goes to the host log only.
 
@@ -117,6 +129,16 @@ These limits define what the figures describe and when they are absent. They are
 <details>
 <summary>Working context for maintainers — click to expand</summary>
 
-None.
+**Collection performance measurement (M2).** `node tests/collect.perf.ts` runs the built `lib/` against an in-memory persistence stand-in, re-executing each sample in a fresh `--expose-gc` child and reporting medians of 3. Workload: 200 sessions × 498 synthetic events (83 turn blocks of `turn/start`, `user/message`, `step/start`, `assistant/message`, `tool/call`, `tool/result`), then 10 further collects. The stand-in returns logical slices, so backend decode and file I/O are excluded and stay measured by their owning lanes.
+
+| Endpoint | Before (pre-M2 revision) | After |
+|---|---:|---:|
+| Cold collect (full fold, ms) | 4606 | 124 |
+| Tail collect (20 sessions grew by 12 events, ms) | 641 | 2.2 |
+| Warm collect (zero changes, ms) | 1.8 | 2.9 |
+| 10 warm collects (ms) | 9.7 | 15.4 |
+| Retained heap after 12 collects (MiB) | 0.7 | 1.8 |
+
+The cold gain is the per-builder `CalendarProjector`: the fold previously constructed three `Intl.DateTimeFormat` instances per message event (~300 000 per corpus). The tail gain is the resumable `SessionFoldBuilder` cache — a revision change now applies 240 events instead of re-folding 9 960. Retained heap stays flat across repeated collects (0.1 MiB drift over 12). Warm-path milliseconds rose slightly and the numbers are within run noise; no read occurs on that path either side.
 
 </details>

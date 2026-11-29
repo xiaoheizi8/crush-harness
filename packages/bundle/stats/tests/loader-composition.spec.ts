@@ -14,9 +14,10 @@ import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import * as StatsRunner from '../src/index.ts'
-import { run, type StatsIo } from '../src/index.ts'
+import { run, type StatsIo } from '../src/runner.ts'
 import * as StatsStartup from '../src/startup.ts'
 import * as SessionReportPlugin from '@deepseek-ai/dsh-session-report'
+import { foldReport } from '@deepseek-ai/dsh-session-report/src/fold.ts'
 
 let root: string | undefined
 let outRoot: string | undefined
@@ -105,7 +106,7 @@ function boot(args: readonly string[]): Promise<{ ctx: Context; exits: number[] 
           if (!modules.has(specifier)) throw new Error(`unexpected Loader import: ${specifier}`)
           return modules.get(specifier)
         },
-      } as unknown as NonNullable<typeof context.loader.internal>
+      } as never
       try {
         await context.loader.create({ name: 'cordis:include', config: { path: pathToFileURL(configPath).href } })
         await context.loader.await()
@@ -149,7 +150,7 @@ describe('stats bundle (REAL composition)', () => {
       exit: () => {},
     }
     const ctx = new Context()
-    ctx.provide('sessionReport', { collect: async () => SessionReportPlugin.foldReport([], { generatedAt: 1, timeZone: 'UTC' }) } as never)
+    ctx.provide('sessionReport', { collect: async () => foldReport([], { generatedAt: 1, timeZone: 'UTC' }) } as never)
     await run(ctx, { out: '-', json: true }, io)
     expect(chunks.join('')).toContain('"totals"')
   })
@@ -177,7 +178,7 @@ describe('stats bundle (REAL composition)', () => {
     await mkdir(cwd)
     const ctx = new Context()
     ctx.provide('sessionReport', {
-      collect: async () => SessionReportPlugin.foldReport([], { generatedAt: 1, timeZone: 'UTC' }),
+      collect: async () => foldReport([], { generatedAt: 1, timeZone: 'UTC' }),
     } as never)
     const io: StatsIo = { stdout: { write: () => {} }, stderr: { write: () => {} }, exit: () => {} }
     const spy = vi.spyOn(process, 'cwd').mockReturnValue(cwd)

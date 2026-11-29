@@ -60,21 +60,42 @@ function isHumanSource(source: MessageSource): boolean {
   return source.kind === 'user'
 }
 
+/** Sunday-first weekday labels projected by `Intl`. */
+const WEEKDAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const
+
+/** Local calendar projections for one IANA zone over reused `Intl` formatters. */
+class CalendarProjector {
+  private readonly dateFormatter: Intl.DateTimeFormat
+  private readonly hourFormatter: Intl.DateTimeFormat
+  private readonly weekdayFormatter: Intl.DateTimeFormat
+
+  /** @param zone - the IANA time zone every projection resolves in. */
+  constructor(zone: string) {
+    this.dateFormatter = new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' })
+    this.hourFormatter = new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', hour12: false })
+    this.weekdayFormatter = new Intl.DateTimeFormat('en-US', { timeZone: zone, weekday: 'short' })
+  }
+
+  /** Local calendar date `YYYY-MM-DD` of an epoch time. */
+  dayKey(time: number): string {
+    return this.dateFormatter.format(new Date(time))
+  }
+
+  /** Local hour 0–23 of an epoch time. */
+  hour(time: number): number {
+    return Number(this.hourFormatter.format(new Date(time)))
+  }
+
+  /** Local weekday index 0–6 (Sunday first) of an epoch time. */
+  weekday(time: number): number {
+    const name = this.weekdayFormatter.format(new Date(time)) as (typeof WEEKDAY_NAMES)[number]
+    return WEEKDAY_NAMES.indexOf(name)
+  }
+}
+
 /** Local calendar date `YYYY-MM-DD` of an epoch time in the report zone. */
 export function localDate(time: number, zone: string): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(time))
-}
-
-/** Local hour 0–23 of an epoch time in the report zone. */
-function localHour(time: number, zone: string): number {
-  return Number(new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', hour12: false }).format(new Date(time)))
-}
-
-/** Local weekday index 0–6 (Sunday first) of an epoch time in the report zone. */
-function localWeekday(time: number, zone: string): number {
-  const names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const
-  const name = new Intl.DateTimeFormat('en-US', { timeZone: zone, weekday: 'short' }).format(new Date(time)) as (typeof names)[number]
-  return names.indexOf(name)
+  return new CalendarProjector(zone).dayKey(time)
 }
 
 /** One session's fold: its report row plus its contribution to the day buckets. */
@@ -86,6 +107,185 @@ export interface SessionFold {
 }
 
 /**
+ * Resumable fold of one stored Session. Events are applied in sequence order,
+ * in any number of batches; {@link finish} snapshots the figures so far while
+ * the builder stays open to a later tail batch. Only counters and bucket maps
+ * are retained — never events and never message content.
+ */
+export class SessionFoldBuilder {
+  private readonly usage = emptyUsage()
+  private readonly models = new Map<string, { provider: string; model: string; calls: number }>()
+  private readonly stepStarts = new Map<string, number>()
+  private readonly callStarts = new Map<string, number>()
+  private readonly userTurns = new Set<number>()
+  private readonly days = new Map<string, DayRow>()
+  private readonly hourBuckets = new Map<number, HourRow>()
+  private readonly weekdays = new Map<number, number>()
+  private turns = 0
+  private userMessages = 0
+  private injectedMessages = 0
+  private assistantMessages = 0
+  private toolCalls = 0
+  private toolFailures = 0
+  private llmCalls = 0
+  private llmMs = 0
+  private toolMs = 0
+  private ttftMs = 0
+  private ttftSteps = 0
+  private decodeMs = 0
+  private decodeTokens = 0
+  private firstActiveAt: number | undefined
+  private lastActiveAt: number | undefined
+  private curTurn = 0
+  private readonly calendar: CalendarProjector
+
+  /** @param header - the stored session header supplying id and creation time. @param timeZone - IANA zone for the calendar buckets. */
+  constructor(
+    private readonly header: Pick<SessionHeader, 'id' | 'createdAt'>,
+    timeZone: string,
+  ) {
+    this.calendar = new CalendarProjector(timeZone)
+  }
+
+  /** Add one message event to the calendar buckets. */
+  private bucket(time: number, human: boolean, outputTokens: number): void {
+    const date = this.calendar.dayKey(time)
+    const day = this.days.get(date) ?? { date, userMessages: 0, assistantMessages: 0, outputTokens: 0 }
+    if (human) day.userMessages++
+    else { day.assistantMessages++; day.outputTokens += outputTokens }
+    this.days.set(date, day)
+    const hour = this.calendar.hour(time)
+    const hourRow = this.hourBuckets.get(hour) ?? { userMessages: 0, assistantMessages: 0 }
+    if (human) hourRow.userMessages++
+    else hourRow.assistantMessages++
+    this.hourBuckets.set(hour, hourRow)
+    const weekday = this.calendar.weekday(time)
+    this.weekdays.set(weekday, (this.weekdays.get(weekday) ?? 0) + 1)
+  }
+
+  /**
+   * Fold one batch of events; each batch MUST continue the previously applied
+   * sequence, so applying the stored log's tail resumes an earlier batch.
+   * @param events - the events to apply, in sequence order.
+   */
+  apply(events: readonly SessionEvent[]): void {
+    for (const event of events) {
+      if (this.firstActiveAt === undefined || event.time < this.firstActiveAt) this.firstActiveAt = event.time
+      if (this.lastActiveAt === undefined || event.time > this.lastActiveAt) this.lastActiveAt = event.time
+      switch (event.type) {
+        case 'turn/start':
+          this.turns++
+          this.curTurn = event.data.turn
+          break
+        case 'step/start':
+          this.stepStarts.set(`${event.data.turn}:${event.data.step}`, event.time)
+          break
+        case 'user/message':
+          if (isHumanSource(event.data.source)) {
+            this.userMessages++
+            this.userTurns.add(this.curTurn)
+            this.bucket(event.time, true, 0)
+          } else this.injectedMessages++
+          break
+        case 'assistant/message': {
+          this.assistantMessages++
+          this.bucket(event.time, false, event.data.usage?.outputTokens ?? 0)
+          const { turn, step, message, stream, usage: messageUsage } = event.data
+          const start = this.stepStarts.get(`${turn}:${step}`)
+          if (start !== undefined && event.time >= start) {
+            this.llmMs += event.time - start
+            this.stepStarts.delete(`${turn}:${step}`)
+            const first = firstStreamTime(stream)
+            if (first !== undefined && first >= start) {
+              this.ttftMs += first - start
+              this.ttftSteps++
+              if (messageUsage?.outputTokens && event.time >= first) {
+                this.decodeMs += event.time - first
+                this.decodeTokens += messageUsage.outputTokens
+              }
+            }
+          }
+          if (messageUsage) {
+            this.llmCalls++
+            this.usage.uncachedInputTokens += messageUsage.inputTokens
+            this.usage.outputTokens += messageUsage.outputTokens
+            this.usage.cacheReadTokens += messageUsage.cacheReadTokens ?? 0
+            this.usage.cacheWriteTokens += messageUsage.cacheWriteTokens ?? 0
+          }
+          const source = message.source
+          const key = `${source.provider}/${source.model}`
+          const row = this.models.get(key) ?? { provider: source.provider, model: source.model, calls: 0 }
+          row.calls++
+          this.models.set(key, row)
+          break
+        }
+        case 'tool/call':
+          this.toolCalls++
+          this.callStarts.set(event.data.callId, event.time)
+          break
+        case 'tool/result': {
+          if (event.data.message.isError === true) this.toolFailures++
+          const source = event.data.message.source
+          const start = this.callStarts.get(source.callId)
+          if (start !== undefined && event.time >= start) {
+            this.toolMs += event.time - start
+            this.callStarts.delete(source.callId)
+          }
+          break
+        }
+        default:
+          break
+      }
+    }
+  }
+
+  /**
+   * Snapshot the figures accumulated so far. The returned fold is fully
+   * detached: later {@link apply} calls never mutate it.
+   * @returns the session's fold.
+   */
+  finish(): SessionFold {
+    const hours: SessionReportHour[] = Array.from({ length: 24 }, (_, hour) => ({
+      hour,
+      userMessages: this.hourBuckets.get(hour)?.userMessages ?? 0,
+      assistantMessages: this.hourBuckets.get(hour)?.assistantMessages ?? 0,
+    }))
+    const weekdayAt = (index: 0 | 1 | 2 | 3 | 4 | 5 | 6): number => this.weekdays.get(index) ?? 0
+    const weekdayCounts: SessionReportSession['weekdays'] = [
+      weekdayAt(0), weekdayAt(1), weekdayAt(2), weekdayAt(3), weekdayAt(4), weekdayAt(5), weekdayAt(6),
+    ]
+    return {
+      session: {
+        id: this.header.id,
+        createdAt: this.header.createdAt,
+        firstActiveAt: this.firstActiveAt ?? this.header.createdAt,
+        lastActiveAt: this.lastActiveAt ?? this.header.createdAt,
+        turns: this.turns,
+        turnsUserStarted: this.userTurns.size,
+        userMessages: this.userMessages,
+        injectedMessages: this.injectedMessages,
+        assistantMessages: this.assistantMessages,
+        toolCalls: this.toolCalls,
+        toolFailures: this.toolFailures,
+        llmCalls: this.llmCalls,
+        usage: { ...this.usage },
+        models: [...this.models.values()].map(row => ({ ...row }))
+          .sort((a, b) => b.calls - a.calls || a.model.localeCompare(b.model)),
+        llmMs: this.llmMs,
+        toolMs: this.toolMs,
+        ttftMs: this.ttftMs,
+        ttftSteps: this.ttftSteps,
+        decodeMs: this.decodeMs,
+        decodeTokens: this.decodeTokens,
+        hours,
+        weekdays: weekdayCounts,
+      },
+      days: [...this.days.values()].map(day => ({ ...day })).sort((a, b) => a.date.localeCompare(b.date)),
+    }
+  }
+}
+
+/**
  * Fold one stored Session's events into its report row and bucket counts.
  * @param header - the stored session header supplying id and creation time.
  * @param events - the complete validated event log, in sequence order.
@@ -93,138 +293,9 @@ export interface SessionFold {
  * @returns the session's fold.
  */
 export function foldSession(header: Pick<SessionHeader, 'id' | 'createdAt'>, events: readonly SessionEvent[], timeZone: string): SessionFold {
-  const usage = emptyUsage()
-  const models = new Map<string, { provider: string; model: string; calls: number }>()
-  const stepStarts = new Map<string, number>()
-  const callStarts = new Map<string, number>()
-  const userTurns = new Set<number>()
-  const days = new Map<string, DayRow>()
-  const hourBuckets = new Map<number, HourRow>()
-  const weekdays = new Map<number, number>()
-  let turns = 0, userMessages = 0, injectedMessages = 0, assistantMessages = 0
-  let toolCalls = 0, toolFailures = 0, llmCalls = 0
-  let llmMs = 0, toolMs = 0, ttftMs = 0, ttftSteps = 0, decodeMs = 0, decodeTokens = 0
-  let firstActiveAt: number | undefined, lastActiveAt: number | undefined
-  let curTurn = 0
-  /** Add one message event to the calendar buckets. */
-  const bucket = (time: number, human: boolean, outputTokens: number): void => {
-    const date = localDate(time, timeZone)
-    const day = days.get(date) ?? { date, userMessages: 0, assistantMessages: 0, outputTokens: 0 }
-    if (human) day.userMessages++
-    else { day.assistantMessages++; day.outputTokens += outputTokens }
-    days.set(date, day)
-    const hour = localHour(time, timeZone)
-    const hourRow = hourBuckets.get(hour) ?? { userMessages: 0, assistantMessages: 0 }
-    if (human) hourRow.userMessages++
-    else hourRow.assistantMessages++
-    hourBuckets.set(hour, hourRow)
-    const weekday = localWeekday(time, timeZone)
-    weekdays.set(weekday, (weekdays.get(weekday) ?? 0) + 1)
-  }
-  for (const event of events) {
-    if (firstActiveAt === undefined || event.time < firstActiveAt) firstActiveAt = event.time
-    if (lastActiveAt === undefined || event.time > lastActiveAt) lastActiveAt = event.time
-    switch (event.type) {
-      case 'turn/start':
-        turns++
-        curTurn = event.data.turn
-        break
-      case 'step/start':
-        stepStarts.set(`${event.data.turn}:${event.data.step}`, event.time)
-        break
-      case 'user/message':
-        if (isHumanSource(event.data.source)) {
-          userMessages++
-          userTurns.add(curTurn)
-          bucket(event.time, true, 0)
-        } else injectedMessages++
-        break
-      case 'assistant/message': {
-        assistantMessages++
-        bucket(event.time, false, event.data.usage?.outputTokens ?? 0)
-        const { turn, step, message, stream, usage: messageUsage } = event.data
-        const start = stepStarts.get(`${turn}:${step}`)
-        if (start !== undefined && event.time >= start) {
-          llmMs += event.time - start
-          stepStarts.delete(`${turn}:${step}`)
-          const first = firstStreamTime(stream)
-          if (first !== undefined && first >= start) {
-            ttftMs += first - start
-            ttftSteps++
-            if (messageUsage?.outputTokens && event.time >= first) {
-              decodeMs += event.time - first
-              decodeTokens += messageUsage.outputTokens
-            }
-          }
-        }
-        if (messageUsage) {
-          llmCalls++
-          usage.uncachedInputTokens += messageUsage.inputTokens
-          usage.outputTokens += messageUsage.outputTokens
-          usage.cacheReadTokens += messageUsage.cacheReadTokens ?? 0
-          usage.cacheWriteTokens += messageUsage.cacheWriteTokens ?? 0
-        }
-        const source = message.source
-        const key = `${source.provider}/${source.model}`
-        const row = models.get(key) ?? { provider: source.provider, model: source.model, calls: 0 }
-        row.calls++
-        models.set(key, row)
-        break
-      }
-      case 'tool/call':
-        toolCalls++
-        callStarts.set(event.data.callId, event.time)
-        break
-      case 'tool/result': {
-        if (event.data.message.isError === true) toolFailures++
-        const source = event.data.message.source
-        const start = callStarts.get(source.callId)
-        if (start !== undefined && event.time >= start) {
-          toolMs += event.time - start
-          callStarts.delete(source.callId)
-        }
-        break
-      }
-      default:
-        break
-    }
-  }
-  const hours: SessionReportHour[] = Array.from({ length: 24 }, (_, hour) => ({
-    hour,
-    userMessages: hourBuckets.get(hour)?.userMessages ?? 0,
-    assistantMessages: hourBuckets.get(hour)?.assistantMessages ?? 0,
-  }))
-  const weekdayAt = (index: 0 | 1 | 2 | 3 | 4 | 5 | 6): number => weekdays.get(index) ?? 0
-  const weekdayCounts: SessionReportSession['weekdays'] = [
-    weekdayAt(0), weekdayAt(1), weekdayAt(2), weekdayAt(3), weekdayAt(4), weekdayAt(5), weekdayAt(6),
-  ]
-  return {
-    session: {
-      id: header.id,
-      createdAt: header.createdAt,
-      firstActiveAt: firstActiveAt ?? header.createdAt,
-      lastActiveAt: lastActiveAt ?? header.createdAt,
-      turns,
-      turnsUserStarted: userTurns.size,
-      userMessages,
-      injectedMessages,
-      assistantMessages,
-      toolCalls,
-      toolFailures,
-      llmCalls,
-      usage,
-      models: [...models.values()].sort((a, b) => b.calls - a.calls || a.model.localeCompare(b.model)),
-      llmMs,
-      toolMs,
-      ttftMs,
-      ttftSteps,
-      decodeMs,
-      decodeTokens,
-      hours,
-      weekdays: weekdayCounts,
-    },
-    days: [...days.values()].sort((a, b) => a.date.localeCompare(b.date)),
-  }
+  const builder = new SessionFoldBuilder(header, timeZone)
+  builder.apply(events)
+  return builder.finish()
 }
 
 /** Consecutive-day streaks over a set of `YYYY-MM-DD` keys, ending at `today`. */

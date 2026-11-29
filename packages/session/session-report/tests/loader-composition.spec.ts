@@ -1,31 +1,32 @@
 /**
  * REAL-composition proof: a test-only cordis.yml booted through the vendored
  * Loader composes the session-report service over a fixture persistence
- * service; collects fold, cache by revision, re-read on revision change, and
- * count unreadable logs through the composed service.
+ * service; collects fold, resume from cached tails, re-read on zone change,
+ * evict listed-away sessions, bound concurrency, and count unreadable logs
+ * through the composed service.
  */
 
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import SessionReportPlugin from '../src/index.ts'
-import { store } from './fixtures/persistence.ts'
+import { resetStore, store } from './fixtures/persistence.ts'
 
 let root: string | undefined
 let context: Context | undefined
 
 afterEach(async () => {
+  vi.restoreAllMocks()
   await context?.fiber.dispose()
   context = undefined
   if (root !== undefined) await rm(root, { recursive: true, force: true })
   root = undefined
-  store.sessions = []
-  store.reads = 0
+  resetStore()
 })
 
 async function loadYaml(lines: readonly string[]): Promise<Context> {
@@ -47,7 +48,7 @@ async function loadYaml(lines: readonly string[]): Promise<Context> {
       if (!modules.has(specifier)) throw new Error(`unexpected Loader import: ${specifier}`)
       return modules.get(specifier)
     },
-  } as unknown as NonNullable<typeof context.loader.internal>
+  } as never
   await context.loader.create({
     name: 'cordis:include',
     config: { path: pathToFileURL(configPath).href },
@@ -55,6 +56,11 @@ async function loadYaml(lines: readonly string[]): Promise<Context> {
   await context.loader.await()
   return context
 }
+
+const reportLines = [
+  "- name: '@deepseek-ai/dsh-session-report-persistence-fixture'",
+  "- name: '@deepseek-ai/dsh-session-report'",
+]
 
 /** One minimal event envelope; the fold reads only `type`, `time`, and `data`. */
 function ev(type: string, time: number, data: unknown): unknown {
@@ -74,10 +80,7 @@ const turnEvents = [
 
 describe('real Loader composition', () => {
   it('boots the session-report row and serves folded figures over the fixture store', async () => {
-    const loaded = await loadYaml([
-      "- name: '@deepseek-ai/dsh-session-report-persistence-fixture'",
-      "- name: '@deepseek-ai/dsh-session-report'",
-    ])
+    const loaded = await loadYaml(reportLines)
     store.sessions.push({ id: 'alpha', createdAt: 900, revision: 1, events: turnEvents })
 
     const report = await loaded.sessionReport.collect()
@@ -93,17 +96,78 @@ describe('real Loader composition', () => {
     const refreshed = await loaded.sessionReport.collect()
     expect(refreshed.totals.turns).toBe(2)
     expect(store.reads).toBe(readsAfterFirst + 1)
+    expect(store.readOffsets).toEqual([0, turnEvents.length])
   })
 
   it('counts unreadable logs instead of dropping them silently', async () => {
-    const loaded = await loadYaml([
-      "- name: '@deepseek-ai/dsh-session-report-persistence-fixture'",
-      "- name: '@deepseek-ai/dsh-session-report'",
-    ])
+    const loaded = await loadYaml(reportLines)
     store.sessions.push({ id: 'broken', createdAt: 1, revision: 1, events: [], failOpen: true })
     store.sessions.push({ id: 'fine', createdAt: 2, revision: 1, events: turnEvents })
 
     const report = await loaded.sessionReport.collect()
     expect(report.totals).toMatchObject({ sessions: 1, unreadable: 1 })
+  })
+
+  it('re-folds from the head when the report zone changes', async () => {
+    const loaded = await loadYaml(reportLines)
+    store.sessions.push({ id: 'alpha', createdAt: 900, revision: 1, events: turnEvents })
+    await loaded.sessionReport.collect()
+
+    vi.spyOn(Intl.DateTimeFormat.prototype, 'resolvedOptions').mockReturnValue({ timeZone: 'Asia/Shanghai' } as Intl.ResolvedDateTimeFormatOptions)
+    const moved = await loaded.sessionReport.collect()
+    expect(moved.totals.turns).toBe(1)
+    expect(store.readOffsets).toEqual([0, 0])
+  })
+
+  it('drops cached folds for sessions no longer listed', async () => {
+    const loaded = await loadYaml(reportLines)
+    const alpha = { id: 'alpha', createdAt: 900, revision: 1, events: turnEvents }
+    store.sessions.push(alpha)
+    await loaded.sessionReport.collect()
+
+    store.sessions = []
+    await loaded.sessionReport.collect()
+    store.sessions = [alpha]
+    await loaded.sessionReport.collect()
+    expect(store.readOffsets).toEqual([0, 0])
+  })
+
+  it('folds up to the configured bound concurrently and merges in list order', async () => {
+    const loaded = await loadYaml([
+      ...reportLines,
+      '  config:',
+      '    foldConcurrency: 2',
+    ])
+    for (let index = 0; index < 6; index += 1) {
+      store.sessions.push({ id: `s${index}`, createdAt: 1000 + index, revision: 1, events: turnEvents, slow: true })
+    }
+
+    const report = await loaded.sessionReport.collect()
+    expect(report.totals.sessions).toBe(6)
+    expect(report.sessions.map(session => session.id)).toEqual(['s5', 's4', 's3', 's2', 's1', 's0'])
+    expect(store.maxActive).toBe(2)
+  })
+
+  it('collects 200 sessions with bounded repeat-collect reads', async () => {
+    const loaded = await loadYaml(reportLines)
+    for (let index = 0; index < 200; index += 1) {
+      store.sessions.push({ id: `s${index}`, createdAt: 1000 + index, revision: 1, events: turnEvents })
+    }
+
+    const first = await loaded.sessionReport.collect()
+    expect(first.totals.sessions).toBe(200)
+    expect(store.reads).toBe(200)
+
+    await loaded.sessionReport.collect()
+    expect(store.reads).toBe(200)
+
+    const changed = store.sessions[7]!
+    changed.events = [...changed.events, ev('turn/start', 3000, { turn: 2 })]
+    changed.revision = 2
+    const third = await loaded.sessionReport.collect()
+    expect(third.totals.turns).toBe(first.totals.turns + 1)
+    expect(store.reads).toBe(201)
+    expect(store.readOffsets).toHaveLength(201)
+    expect(store.readOffsets.at(-1)).toBe(turnEvents.length)
   })
 })
