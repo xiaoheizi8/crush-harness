@@ -2,9 +2,45 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/bundle/crush/README.md
+/:
+  en: c084642c8b7b1cf7
+  zh: fb742cbbb6729787
 /deepseek-ai-dsh-crush:
-  en: b511b00134e0b906
-  zh: 3ccced7d74649f1e
+  en: 8a0a7b3fb5dce497
+  zh: a641e18f05359b74
+/deepseek-ai-dsh-crush/summary:
+  en: b50632aa37dae5e9
+  zh: cf15be0c7b0d50a6
+/deepseek-ai-dsh-crush/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 9f0336825ccdaacd
+/deepseek-ai-dsh-crush/use-this-package:
+  en: 6b787c09b287f843
+  zh: 98bba6112a03d60d
+/deepseek-ai-dsh-crush/use-this-package/composition:
+  en: d99261d2c8d6836d
+  zh: ec9f5a7e1d55402f
+/deepseek-ai-dsh-crush/understand-the-implementation:
+  en: 7f5e5c0a71cd4076
+  zh: 5fa90d57f7583d66
+/deepseek-ai-dsh-crush/understand-the-implementation/source-map:
+  en: 165a91f85a8c99ae
+  zh: a36ac6632f8eb660
+/deepseek-ai-dsh-crush/understand-the-implementation/patch-rules:
+  en: 02cb1ebc18e0e0bc
+  zh: 1249b9de7b030401
+/deepseek-ai-dsh-crush/further-exploration:
+  en: 553a599e87adc0be
+  zh: f52886b3ee96fed1
+/deepseek-ai-dsh-crush/model-experience:
+  en: cefe8fd4a2a6ed2e
+  zh: 9dcc74b125baf785
+/deepseek-ai-dsh-crush/model-experience/kv-cache-effect:
+  en: afc7ef03560f8430
+  zh: eafd7cecff46dc85
 /deepseek-ai-dsh-crush/known-limitations-and-deferred-work:
-  en: f68f3a076dbf471c
-  zh: c3837360f104aafa
+  en: 626a145e07522a1d
+  zh: f70cadae7db7c1d1
+/deepseek-ai-dsh-crush/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

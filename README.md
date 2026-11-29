@@ -10,12 +10,7 @@ English | [中文](README.zh.md)
 
 **The heartbeat layer of the crush family — distill your crush into skills, and let this agent harness run them like a real chat partner: WeChat-style burst replies, stickers, web search, and a persona-first system prompt.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-24%2B-green.svg)](https://nodejs.org)
-[![pnpm](https://img.shields.io/badge/pnpm-11-f6923e.svg)](https://pnpm.io)
-[![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue.svg)](https://typescriptlang.org)
-[![Cordis](https://img.shields.io/badge/Cordis-everything%20is%20a%20plugin-8a2be2.svg)](https://github.com/cordiverse/cordis)
-[![DeepSeek](https://img.shields.io/badge/DeepSeek-chat-orange.svg)](https://www.deepseek.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Node.js](https://img.shields.io/badge/Node.js-24%2B-green.svg)](https://nodejs.org) [![pnpm](https://img.shields.io/badge/pnpm-11-f6923e.svg)](https://pnpm.io) [![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue.svg)](https://typescriptlang.org) [![Cordis](https://img.shields.io/badge/Cordis-everything%20is%20a%20plugin-8a2be2.svg)](https://github.com/cordiverse/cordis) [![DeepSeek](https://img.shields.io/badge/DeepSeek-chat-orange.svg)](https://www.deepseek.com/)
 
 <p align="center">
   <img src="docs/assets/crush-ui-hero.png" width="720" alt="Crush Harness hero screen" />
@@ -33,6 +28,7 @@ Crush Harness (`crush`) is a persona-first fork of [DeepSeek Harness](https://gi
 | [crush-cupid](https://github.com/xiaoheizi8/crush-cupid) | Java full-stack edition (Web + Android) — your crush in the browser and on your phone: WeChat bubbles, stickers, a dedicated voice |
 | **Crush Harness** (this repo) | The harness itself, rebranded and preset for companionship: CLI, Web and Desktop on the same plugin core |
 
+<a id="quick-start"></a>
 ## Quick start
 
 ```sh
@@ -137,5 +133,6 @@ Questions, feedback, or collaboration — reach me at [spring_dev_ljw@163.com](m
 
 ---
 
-*愿每一个 crush，最终都能成功 push 到现实的主分支。*\
+*愿每一个 crush，最终都能成功 push 到现实的主分支。*
+
 *(May every crush finally merge into the main branch of real life.)*

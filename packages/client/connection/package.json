@@ -11,6 +11,7 @@
     "directory": "packages/client/connection"
   },
   "type": "module",
+  "sideEffects": false,
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
   "exports": {

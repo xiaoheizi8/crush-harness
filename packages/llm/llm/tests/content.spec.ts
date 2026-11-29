@@ -173,7 +173,7 @@ describe('model-facing image access', () => {
     const attachment = image(1).attachment
     const attachments = {
       imageHostPath: () => '/host/.crush/attachments/object',
-    } as unknown as AttachmentStore
+    } as never
     const mapped = (hostPath: string): string | undefined => hostPath === '/host/.crush/attachments/object'
       ? '/workspace/.attachments/object'
       : undefined

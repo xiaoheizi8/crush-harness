@@ -45,7 +45,7 @@ When the Host cannot read a Session log, the page states the unreadable count wi
 <a id="model-experience"></a>
 ## Model Experience
 
-None. The page reads durable Session logs through one Remote call and never adds anything to a model request.
+None, as the page reads durable Session logs through one Remote call and never adds anything to a model request.
 
 #### KV Cache effect
 

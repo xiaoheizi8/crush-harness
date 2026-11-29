@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/user/develop/basic/publish.md
 /package-and-install-a-plugin:
-  en: d42046ebb14be74f
-  zh: 9287b45f2873f3fb
+  en: 35ae634ec994f99a
+  zh: 752b8585a4bb08cc
 /package-and-install-a-plugin/two-concepts-two-manifests:
   en: 633c7bf425c76996
   zh: b4525284ee751815

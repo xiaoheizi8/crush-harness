@@ -17,7 +17,7 @@ import { bwrapProfileArgs } from '@deepseek-ai/dsh-sandbox-local/src/profiles.ts
 import { cleanupAcpExampleTest } from './cleanup.ts'
 
 /**
- * The default ACP composition (`cordis.yml`) end to end.
+ * The default ACP composition (`snapshots/acp/escalation-approved/cordis.yml`) end to end.
  *
  * Keyless smoke: boot the real profile patch through `crush --profile acp` as
  * an ACP subprocess and drive initialize + session/new — the real-Loader-path
@@ -35,7 +35,7 @@ import { cleanupAcpExampleTest } from './cleanup.ts'
 
 const AGENT: AgentUnderTest = {
   binScript: fileURLToPath(new URL('../../../../src/bin.ts', import.meta.url)),
-  configPath: fileURLToPath(new URL('../cordis.yml', import.meta.url)),
+  configPath: fileURLToPath(new URL('../../../../../../snapshots/acp/escalation-approved/cordis.yml', import.meta.url)),
   profile: 'acp',
   tsconfigPath: fileURLToPath(new URL('../../../../../../tsconfig.json', import.meta.url)),
 }

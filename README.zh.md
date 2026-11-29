@@ -10,12 +10,7 @@
 
 **crush 家族的心跳层——把暗恋蒸馏成技能之后，让这个 agent harness 把它们跑成一个真正会聊天的 ta：微信式连发、表情包、联网搜索，还有人格优先的系统提示词。**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-24%2B-green.svg)](https://nodejs.org)
-[![pnpm](https://img.shields.io/badge/pnpm-11-f6923e.svg)](https://pnpm.io)
-[![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue.svg)](https://typescriptlang.org)
-[![Cordis](https://img.shields.io/badge/Cordis-everything%20is%20a%20plugin-8a2be2.svg)](https://github.com/cordiverse/cordis)
-[![DeepSeek](https://img.shields.io/badge/DeepSeek-chat-orange.svg)](https://www.deepseek.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Node.js](https://img.shields.io/badge/Node.js-24%2B-green.svg)](https://nodejs.org) [![pnpm](https://img.shields.io/badge/pnpm-11-f6923e.svg)](https://pnpm.io) [![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue.svg)](https://typescriptlang.org) [![Cordis](https://img.shields.io/badge/Cordis-everything%20is%20a%20plugin-8a2be2.svg)](https://github.com/cordiverse/cordis) [![DeepSeek](https://img.shields.io/badge/DeepSeek-chat-orange.svg)](https://www.deepseek.com/)
 
 <p align="center">
   <img src="docs/assets/crush-ui-hero.png" width="720" alt="Crush Harness hero screen" />
@@ -33,6 +28,7 @@ Crush Harness（`crush`）是 [DeepSeek Harness](https://github.com/deepseek-ai/
 | [crush-cupid](https://github.com/xiaoheizi8/crush-cupid) | Java 全栈版（Web + 安卓）——把 ta 请进浏览器和手机，微信气泡、表情包、专属声线 |
 | **Crush Harness**（本仓库） | harness 本体——品牌与 preset 全面陪伴化，CLI / Web / 桌面共用同一个插件内核 |
 
+<a id="quick-start"></a>
 ## 快速开始
 
 ```sh
@@ -137,6 +133,8 @@ crush-harness/
 
 ---
 
-**愿你敢想，更敢说。**\
-**哪怕 Skill 里的 ta 永远秒回，也别忘了现实里那条删了三遍才发出去的「在吗」。**\
+**愿你敢想，更敢说。**
+
+**哪怕 Skill 里的 ta 永远秒回，也别忘了现实里那条删了三遍才发出去的「在吗」。**
+
 *愿每一个 crush，最终都能成功 push 到现实的主分支。*

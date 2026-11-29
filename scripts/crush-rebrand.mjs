@@ -33,7 +33,7 @@ const NO_EXT_NAMES = new Set(['Makefile', 'Dockerfile', 'LICENSE.fork', '.gitign
 
 /** Ordered common rules: apply to every text file class. */
 const COMMON = [
-  ['repo-provenance', /deepseek-ai\/deepseek-harness/g, 'xiaoheizi8/crush-harness'],
+  ['repo-url-rewrite', /deepseek-ai\/deepseek-harness/g, 'xiaoheizi8/crush-harness'],
   ['env-prefix', /DSH_/g, 'CRUSH_'],
   ['product-phrase', /DeepSeek Harness/g, 'Crush Harness'],
   ['product-abbrev', /\bDSH\b/g, 'Crush'],

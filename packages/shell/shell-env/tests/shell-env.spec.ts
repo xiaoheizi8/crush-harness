@@ -201,7 +201,7 @@ describe('ShellEnvRegistry', () => {
     registry.register({
       name: 'wrong-value-type',
       variables: { CRUSH_STRING: { description: 'String fact.' } },
-      resolve: () => ({ CRUSH_STRING: 42 }) as unknown as Record<'CRUSH_STRING', string>,
+      resolve: () => ({ CRUSH_STRING: 42 }) as never,
     })
 
     expect(() => registry.collect(execution())).toThrow(/wrong-value-type.*non-string.*CRUSH_STRING/)
