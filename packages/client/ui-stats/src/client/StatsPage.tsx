@@ -83,7 +83,7 @@ export function StatsPage(props: StatsPageProps) {
     )
   }
 
-  const empty = state.kind === 'ready' && (view?.sessions ?? 0) === 0
+  const empty = view !== undefined && view.sessions === 0
   const unreadable = state.kind === 'ready' ? state.report.totals.unreadable : 0
 
   return (

@@ -9,7 +9,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
@@ -152,5 +152,42 @@ describe('stats bundle (REAL composition)', () => {
     ctx.provide('sessionReport', { collect: async () => SessionReportPlugin.foldReport([], { generatedAt: 1, timeZone: 'UTC' }) } as never)
     await run(ctx, { out: '-', json: true }, io)
     expect(chunks.join('')).toContain('"totals"')
+  })
+
+  it('exits through the launcher when --out is empty', async () => {
+    const { exits } = await boot(['--out', ''])
+    expect(exits).toEqual([1])
+  })
+
+  it('resolves a relative --out against the working directory', async () => {
+    const cwd = join(await outputRoot(), 'cwd')
+    await mkdir(cwd)
+    const spy = vi.spyOn(process, 'cwd').mockReturnValue(cwd)
+    try {
+      const { exits } = await boot(['--out', 'rel-report.html'])
+      expect(exits).toEqual([0])
+      expect(await readFile(join(cwd, 'rel-report.html'), 'utf8')).toContain('<!doctype html>')
+    } finally {
+      spy.mockRestore()
+    }
+  })
+
+  it('writes the default-named files into the working directory when --out is absent', async () => {
+    const cwd = join(await outputRoot(), 'default-cwd')
+    await mkdir(cwd)
+    const ctx = new Context()
+    ctx.provide('sessionReport', {
+      collect: async () => SessionReportPlugin.foldReport([], { generatedAt: 1, timeZone: 'UTC' }),
+    } as never)
+    const io: StatsIo = { stdout: { write: () => {} }, stderr: { write: () => {} }, exit: () => {} }
+    const spy = vi.spyOn(process, 'cwd').mockReturnValue(cwd)
+    try {
+      await run(ctx, {}, io)
+      await run(ctx, { json: true }, io)
+    } finally {
+      spy.mockRestore()
+    }
+    expect(await readFile(join(cwd, 'crush-stats.html'), 'utf8')).toContain('<!doctype html>')
+    expect(JSON.parse(await readFile(join(cwd, 'crush-stats.json'), 'utf8'))).toMatchObject({ totals: { sessions: 0 } })
   })
 })

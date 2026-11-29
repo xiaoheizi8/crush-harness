@@ -83,6 +83,59 @@ describe('foldSession', () => {
     expect(session.hours[7]).toEqual({ hour: 7, userMessages: 1, assistantMessages: 0 })
     expect(session.weekdays).toEqual([0, 0, 0, 0, 0, 1, 0])
   })
+
+  it('orders model and day rows and zeroes absent weekday buckets', () => {
+    const friday = Date.UTC(2026, 10, 20)
+    const tuesday = Date.UTC(2026, 10, 24)
+    const answer = (time: number, model: string): SessionEvent => ev('assistant/message', time, {
+      turn: 1, step: 1, usage: { inputTokens: 1, outputTokens: 1 },
+      message: { role: 'assistant', id: 'a', content: [], source: { kind: 'model', provider: 'p', model } },
+      stream: [],
+    })
+    const { session, days } = foldSession({ id: sid('s'), createdAt: 0 }, [
+      ev('turn/start', friday - 10, { turn: 1 }),
+      answer(tuesday, 'beta'), answer(tuesday, 'beta'), answer(tuesday, 'beta'),
+      answer(friday, 'zeta'), answer(friday, 'zeta'), answer(friday, 'alpha'), answer(friday, 'alpha'),
+    ], 'UTC')
+    expect(session.models.map(model => [model.model, model.calls]))
+      .toEqual([['beta', 3], ['alpha', 2], ['zeta', 2]])
+    expect(days.map(day => day.date)).toEqual(['2026-11-20', '2026-11-24'])
+    expect(session.weekdays).toEqual([0, 0, 3, 0, 0, 4, 0])
+  })
+  it('tolerates compact stream records, absent usage, and orphan tool results', () => {
+    const events = [
+      ev('turn/start', 1000, { turn: 1 }),
+      ev('step/start', 1100, { turn: 1, step: 1 }),
+      ev('assistant/message', 2000, {
+        turn: 1, step: 1,
+        usage: { inputTokens: 10, outputTokens: 0 },
+        message: { role: 'assistant', id: 'a', content: [], source: { kind: 'model', provider: 'p1', model: 'm1' } },
+        stream: [
+          { type: 'text-chunks', time0: 1900, index: 0, dt: [10], texts: ['hi'] },
+          { type: 'chunk', time: 1500, chunk: {} },
+          { type: 'text-chunks', time0: 1700, index: 1, dt: [5], texts: ['there'] },
+        ],
+      }),
+      ev('assistant/message', 2400, {
+        turn: 1, step: 2,
+        message: { role: 'assistant', id: 'b', content: [], source: { kind: 'model', provider: 'p1', model: 'm1' } },
+        stream: [],
+      }),
+      ev('tool/result', 2500, { turn: 1, step: 2, message: { role: 'tool', id: 't', content: [], isError: true, source: { kind: 'tool', callId: 'ghost' } } }),
+      ev('tool/call', 2600, { turn: 1, step: 2, callId: 'late' }),
+      ev('tool/result', 2550, { turn: 1, step: 2, message: { role: 'tool', id: 't2', content: [], source: { kind: 'tool', callId: 'late' } } }),
+    ]
+    const { session } = foldSession({ id: sid('edge'), createdAt: 900 }, events, 'UTC')
+    expect(session).toMatchObject({
+      llmCalls: 1,
+      toolCalls: 1,
+      toolFailures: 1,
+      toolMs: 0,
+      ttftSteps: 1,
+      decodeMs: 0,
+      decodeTokens: 0,
+    })
+  })
 })
 
 describe('foldReport', () => {

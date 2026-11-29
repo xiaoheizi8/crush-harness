@@ -110,6 +110,19 @@ describe('deriveStats', () => {
     expect(view.usage.cacheReadTokens).toBe(5)
   })
 
+  it('merges model counts across sessions and orders rows by calls', () => {
+    const a = session({
+      lastActiveAt: NOW - DAY_MS,
+      models: [{ provider: 'p1', model: 'm1', calls: 2 }, { provider: 'p1', model: 'm2', calls: 5 }],
+    })
+    const b = session({ id: 'b', lastActiveAt: NOW - 2 * DAY_MS, models: [{ provider: 'p1', model: 'm2', calls: 1 }] })
+    const view = deriveStats(report([a, b]), '7')
+    expect(view.models).toEqual([
+      { key: 'p1/m2', calls: 6 },
+      { key: 'p1/m1', calls: 2 },
+    ])
+  })
+
   it('filters day rows by their end of day in the report zone', () => {
     const days: SessionReportDay[] = [
       { date: '2026-11-19', userMessages: 1, assistantMessages: 0, outputTokens: 0 },

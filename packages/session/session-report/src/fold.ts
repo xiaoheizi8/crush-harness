@@ -40,8 +40,8 @@ function emptyUsage(): UsageAccumulator {
   return { uncachedInputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0 }
 }
 
-/** The first recorded stream time of one timed stream record, when it carries one. */
-function streamRecordTime(record: AssistantStreamRecord): number | undefined {
+/** The recorded stream time of one timed stream record. */
+function streamRecordTime(record: AssistantStreamRecord): number {
   return record.type === 'chunk' ? record.time : record.time0
 }
 
@@ -50,7 +50,7 @@ function firstStreamTime(stream: readonly AssistantStreamRecord[]): number | und
   let first: number | undefined
   for (const record of stream) {
     const time = streamRecordTime(record)
-    if (time !== undefined && (first === undefined || time < first)) first = time
+    if (first === undefined || time < first) first = time
   }
   return first
 }
@@ -194,7 +194,10 @@ export function foldSession(header: Pick<SessionHeader, 'id' | 'createdAt'>, eve
     userMessages: hourBuckets.get(hour)?.userMessages ?? 0,
     assistantMessages: hourBuckets.get(hour)?.assistantMessages ?? 0,
   }))
-  const weekdayCounts = Array.from({ length: 7 }, (_, index) => weekdays.get(index) ?? 0)
+  const weekdayAt = (index: 0 | 1 | 2 | 3 | 4 | 5 | 6): number => weekdays.get(index) ?? 0
+  const weekdayCounts: SessionReportSession['weekdays'] = [
+    weekdayAt(0), weekdayAt(1), weekdayAt(2), weekdayAt(3), weekdayAt(4), weekdayAt(5), weekdayAt(6),
+  ]
   return {
     session: {
       id: header.id,
@@ -218,10 +221,7 @@ export function foldSession(header: Pick<SessionHeader, 'id' | 'createdAt'>, eve
       decodeMs,
       decodeTokens,
       hours,
-      weekdays: [
-        weekdayCounts[0] ?? 0, weekdayCounts[1] ?? 0, weekdayCounts[2] ?? 0, weekdayCounts[3] ?? 0,
-        weekdayCounts[4] ?? 0, weekdayCounts[5] ?? 0, weekdayCounts[6] ?? 0,
-      ],
+      weekdays: weekdayCounts,
     },
     days: [...days.values()].sort((a, b) => a.date.localeCompare(b.date)),
   }
@@ -270,19 +270,20 @@ export function foldReport(folds: readonly SessionFold[], options: FoldReportOpt
       dayMap.set(day.date, merged)
     }
   }
-  const hours = Array.from({ length: 24 }, (_, hour) => ({ hour, userMessages: 0, assistantMessages: 0 }))
-  const weekdays = Array.from({ length: 7 }, () => 0)
-  for (const fold of folds) {
-    for (const hour of fold.session.hours) {
-      const row = hours[hour.hour]
-      if (row === undefined) continue
-      row.userMessages += hour.userMessages
-      row.assistantMessages += hour.assistantMessages
+  const hours = Array.from({ length: 24 }, (_, hour) => {
+    let userMessages = 0
+    let assistantMessages = 0
+    for (const fold of folds) {
+      for (const row of fold.session.hours) {
+        if (row.hour !== hour) continue
+        userMessages += row.userMessages
+        assistantMessages += row.assistantMessages
+      }
     }
-    fold.session.weekdays.forEach((count, index) => {
-      if (index < weekdays.length) weekdays[index] = (weekdays[index] ?? 0) + count
-    })
-  }
+    return { hour, userMessages, assistantMessages }
+  })
+  const weekdayTotal = (index: 0 | 1 | 2 | 3 | 4 | 5 | 6): number =>
+    folds.reduce((total, fold) => total + fold.session.weekdays[index], 0)
   const totals = {
     sessions: sessions.length,
     unreadable: options.unreadable ?? 0,
@@ -318,8 +319,8 @@ export function foldReport(folds: readonly SessionFold[], options: FoldReportOpt
     days: [...dayMap.values()].sort((a, b) => a.date.localeCompare(b.date)),
     hours,
     weekdays: [
-      weekdays[0] ?? 0, weekdays[1] ?? 0, weekdays[2] ?? 0, weekdays[3] ?? 0,
-      weekdays[4] ?? 0, weekdays[5] ?? 0, weekdays[6] ?? 0,
+      weekdayTotal(0), weekdayTotal(1), weekdayTotal(2), weekdayTotal(3),
+      weekdayTotal(4), weekdayTotal(5), weekdayTotal(6),
     ],
     streak: streaks(new Set(dayMap.keys()), localDate(generatedAt, timeZone)),
     totals: totals satisfies SessionReportTotals,

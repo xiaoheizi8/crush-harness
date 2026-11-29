@@ -119,18 +119,23 @@ export function deriveStats(data: SessionReportData, range: StatsRange, nowMs: n
   const sum = (pick: (session: (typeof sessions)[number]) => number): number =>
     sessions.reduce((total, session) => total + pick(session), 0)
   const hours: { hour: number; userMessages: number; assistantMessages: number }[] =
-    Array.from({ length: 24 }, (_, hour) => ({ hour, userMessages: 0, assistantMessages: 0 }))
-  const weekdays = [0, 0, 0, 0, 0, 0, 0]
+    Array.from({ length: 24 }, (_, hour) => {
+      let userMessages = 0
+      let assistantMessages = 0
+      for (const session of sessions) {
+        for (const bucket of session.hours) {
+          if (bucket.hour !== hour) continue
+          userMessages += bucket.userMessages
+          assistantMessages += bucket.assistantMessages
+        }
+      }
+      return { hour, userMessages, assistantMessages }
+    })
+  const weekdayTotal = (index: 0 | 1 | 2 | 3 | 4 | 5 | 6): number =>
+    sessions.reduce((total, session) => total + session.weekdays[index], 0)
   const usage = { uncachedInputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0 }
   const modelCounts = new Map<string, number>()
   for (const session of sessions) {
-    for (const bucket of session.hours) {
-      const row = hours[bucket.hour]
-      if (row === undefined) continue
-      row.userMessages += bucket.userMessages
-      row.assistantMessages += bucket.assistantMessages
-    }
-    session.weekdays.forEach((count, index) => { weekdays[index] = (weekdays[index] ?? 0) + count })
     usage.uncachedInputTokens += session.usage.uncachedInputTokens
     usage.outputTokens += session.usage.outputTokens
     usage.cacheReadTokens += session.usage.cacheReadTokens
@@ -151,7 +156,10 @@ export function deriveStats(data: SessionReportData, range: StatsRange, nowMs: n
     streak: streaks(days, tzDateKey(nowMs, data.timeZone)),
     usage,
     hours,
-    weekdays: weekdays as [number, number, number, number, number, number, number],
+    weekdays: [
+      weekdayTotal(0), weekdayTotal(1), weekdayTotal(2), weekdayTotal(3),
+      weekdayTotal(4), weekdayTotal(5), weekdayTotal(6),
+    ],
     models,
     userMessages: sum(session => session.userMessages),
     assistantMessages: sum(session => session.assistantMessages),
@@ -184,18 +192,16 @@ export function streaks(days: readonly { readonly date: string }[], todayKey: st
   const keys = [...new Set(days.map(day => day.date))].toSorted()
   let longest = 1
   let run = 1
-  for (let index = 1; index < keys.length; index += 1) {
-    const previousKey = keys[index - 1]
-    const currentKey = keys[index]
-    if (previousKey === undefined || currentKey === undefined) continue
-    const previous = Date.parse(`${previousKey}T00:00:00`)
-    const current = Date.parse(`${currentKey}T00:00:00`)
-    run = current - previous === DAY_MS ? run + 1 : 1
-    if (run > longest) longest = run
+  let previous = ''
+  for (const currentKey of keys) {
+    if (previous !== '') {
+      const gap = Date.parse(`${currentKey}T00:00:00`) - Date.parse(`${previous}T00:00:00`)
+      run = gap === DAY_MS ? run + 1 : 1
+      if (run > longest) longest = run
+    }
+    previous = currentKey
   }
-  const lastDay = keys[keys.length - 1]
-  if (lastDay === undefined) return { current: 0, longest }
-  return { current: dayOffset(lastDay) === dayOffset(todayKey) ? run : 0, longest }
+  return { current: dayOffset(previous) === dayOffset(todayKey) ? run : 0, longest }
 }
 
 /** Whole-day offset of a `YYYY-MM-DD` key, matching the run arithmetic above. */
