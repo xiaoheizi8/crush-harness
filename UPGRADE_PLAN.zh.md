@@ -56,7 +56,7 @@
 ## 里程碑 M4 —— 工具链与仓库卫生
 
 1. **客户端 UI 包的别名生成。** `gen-tsconfig-paths` 无法为包名不符合组/目录推导模式的包生成别名，因此 `@deepseek-ai/dsh-client-ui-stats` 落在 `tsconfig.base.json` 的手写区。扩展生成器读取各包的 `exports` 映射，或统一命名规范，停止积累手写行。
-2. **类型检查堆内存。** pre-push 的 `pnpm run typecheck` 与裸跑 `pnpm exec tsc -b` 会在默认 4 GB 堆下 OOM；`build:check` 已带 8192。把同样的上限注入钩子与脚本入口。
+2. **类型检查堆内存。** 受门禁的 `pnpm run typecheck` 已为每个派生的 `tsc` 子进程传入 8192；只有手动裸跑仓库根 `tsc -b`（单一程序编译全部 face）才会在默认 4 GB 堆下终止。优先使用下文列出的分 face 聚合命令。
 3. **Windows 上的 UTF-8 源文件安全。** 用 PowerShell 重写含非 ASCII 字符的源文件会经由控制台代码页往返，静默损坏中日韩文本（曾毁掉一份词条字典）。在开发文档中定规：含非 ASCII 的文件只用编辑器工具修改，禁止走 shell 文本管道。
 4. **lefthook 假告警噪声。** 脚本行回显 `$ tsx …` 会触发 `NativeCommandError` 假横幅而实际退出码为 0，迫使人每次提交人工甄别；抑制该 stderr 横幅或让脚本绕开包装器。
 
@@ -73,9 +73,20 @@
 
 每条修正附带一个「本可拦住它」的最小测试。
 
+## 里程碑 M6 —— 渠道插件面（QQ / Discord）
+
+外部聊天平台一律经文档化注册面接入，不改 agent-loop，沿用 `ctx.webhookRuntime` 的先例：运行时服务持有注册表，提供方适配器往上挂。
+
+1. **`packages/channel/channel-runtime`（新建 `channel` 组）。** 插件发布 `channelRuntime` 服务：`register(contribution)` 返回释放器；贡献项声明入站处理与平台能力（附件、引用回复、输入状态、消息分段、Markdown 降级）。`平台:会话号` 到 session id 的映射经 `ctx.storage` 持久化；出站投影订阅 `session/event` 并经适配器回发。运行时不含任何平台词汇；组 README 与包 README 随代码同落地。
+2. **适配器为独立可选包，置于 `experimental`。** `channel-qq` 说 OneBot v11（HTTP/WebSocket，与现有外部 QQ 网关拓扑一致）；`channel-discord` 说 Discord bot gateway。凭据一律走 credentials 服务，不进 argv 或配置字面量。每个适配器都是普通 bundle 行，部署时按需组合渠道。
+3. **策略与上界在运行时。** 每渠道白名单、频率限制与背压都是 `channelRuntime` 上经校验的 `Config` 字段（插件内无常量调参）。入站经 `ctx.agents` 新建或续接会话，与架构映射表「UI/编辑器集成」一行完全同路；受信自动化路径仍归 `webhookRuntime`。
+4. **隐私。** 渠道适配器不得把聊天正文导出到遥测、超出消息 id 范围的日志或任何统计面；继承报告的隐私不变量。
+
+验收：每个适配器有基于回环假传输（假 OneBot 服务、假 gateway socket）的 REAL-composition 测试、注册表销毁测试、组与包的 README 三联，且出厂 profile 中默认停用。
+
 ## 排期与核验命令
 
-建议顺序：M1（立即，统计的“完成”判定以此为前提）→ M4 第 2、3 项（便宜、防事故）→ M2 → M3 → M4 其余 → M5 见缝插针。
+建议顺序：M1（立即，统计的“完成”判定以此为前提）→ M4 第 2、3 项（便宜、防事故）→ M6 设计定稿（渠道接缝决定后续所有模块开发的插件化形态）→ M2 → M3 → M6 QQ 适配器 → M4 其余 → M5 与 M6 Discord 见缝插针。
 
 ```sh
 pnpm exec vitest run packages/client/ui-stats packages/session/session-report packages/bundle/stats

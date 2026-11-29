@@ -56,7 +56,7 @@ Acceptance: each item lands with focused tests and a browser screenshot; the `ds
 ## Milestone M4 — Toolchain and Repository Hygiene
 
 1. **Alias generation for client UI packages.** `gen-tsconfig-paths` cannot derive aliases for packages whose name does not match the group/directory pattern, which is why `@deepseek-ai/dsh-client-ui-stats` sits in the hand-written region of `tsconfig.base.json`. Extend the generator to read each package's `exports` map, or normalize the naming, so hand-written rows stop accumulating.
-2. **Typecheck heap.** The pre-push `pnpm run typecheck` and a bare `pnpm exec tsc -b` OOM at the default 4 GB heap; `build:check` already passes 8192. Inject the same limit at the hook and script entry points.
+2. **Typecheck heap.** The gated `pnpm run typecheck` passes 8192 to every `tsc` child it launches; only a hand-run bare `tsc -b` at the repository root (all faces in one program) dies at the default 4 GB heap. Prefer the per-face aggregate commands listed below.
 3. **UTF-8 source safety on Windows.** Rewriting a source file containing non-ASCII through PowerShell round-trips it through the console codepage and silently corrupts CJK strings (this destroyed a locale dictionary once). Record the rule in the development docs: files with non-ASCII are edited only through editor tooling, never through shell text pipelines.
 4. **Lefthook banner noise.** Script lines whose `$ tsx …` echo triggers a false `NativeCommandError` banner while exiting 0 force manual triage on every commit; suppress the stderr banner or route scripts around the wrapper.
 
@@ -73,9 +73,20 @@ Handed over from earlier work, unrelated to stats, tracked here so they stop bei
 
 Each correction ships with the smallest test that would have caught it.
 
+## Milestone M6 — Channel Plugin Surface (QQ / Discord)
+
+External chat platforms attach through a documented registration surface, never through loop changes, following the `ctx.webhookRuntime` precedent where a runtime service owns the registry and provider adapters mount onto it.
+
+1. **`packages/channel/channel-runtime` (new `channel` group).** A plugin publishing the `channelRuntime` service: `register(contribution)` returns a disposer; the contribution declares inbound handling and platform capabilities (attachments, replies, typing, chunking, markdown degradation). Session mapping (`platform:chat-id` to session id) persists through `ctx.storage`, and outbound projection subscribes to `session/event` and posts through the adapter. The runtime carries no platform vocabulary; group README and package README land with the code.
+2. **Adapters as separate optional packages under `experimental`.** `channel-qq` speaks OneBot v11 (HTTP/WebSocket, matching the existing external QQ gateway topology); `channel-discord` speaks the Discord bot gateway. Tokens come from the credentials service, never argv or config literals. Each adapter is an ordinary bundle row so a deployment composes only the channels it needs.
+3. **Policy and bounds in the runtime.** Per-channel allowlists, rate limits, and backpressure live on `channelRuntime` as validated `Config` fields (no constants in plugins). Inbound starts or continues sessions through `ctx.agents` exactly as the UI-integration row of the architecture map does; the trusted automation path stays on `webhookRuntime`.
+4. **Privacy.** Channel adapters must not export conversation text to telemetry, logs beyond message ids, or any stats surface; this inherits the report privacy invariant.
+
+Acceptance: REAL-composition tests per adapter with a loopback fake transport (fake OneBot server, fake gateway socket), a registry disposal test, README triplets for the group and packages, and bundle rows disabled by default in shipped profiles.
+
 ## Scheduling and Verification Commands
 
-Suggested order: M1 (immediately, blocks calling stats "done") → M4 items 2 and 3 (cheap, prevent accidents) → M2 → M3 → M4 remainder → M5 opportunistically.
+Suggested order: M1 (immediately, blocks calling stats "done") → M4 items 2 and 3 (cheap, prevent accidents) → M6 design freeze (the channel seam shapes all later module work) → M2 → M3 → M6 QQ adapter → M4 remainder → M5 and M6 Discord opportunistically.
 
 ```sh
 pnpm exec vitest run packages/client/ui-stats packages/session/session-report packages/bundle/stats
