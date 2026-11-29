@@ -20,6 +20,7 @@ This plan tracks the upgrade work for the `crush-harness` fork beyond the upstre
 | Cross-session report | `@deepseek-ai/dsh-session-report` folds durable Session logs into companion and usage figures; 11 passing tests |
 | CLI | `crush stats --out/--json` writes a self-contained dynamic HTML report or raw JSON; e2e verified on real data |
 | GUI | `@deepseek-ai/dsh-client-ui-stats` sidebar page with eight-locale copy, range tabs, heatmap, trend, hour, weekday, model, and token-flow charts; 13 passing tests |
+| Stats closure | REAL-composition mount spec (6 tests) landed; browser verification against real history passed — copy, ranges, figures, and hover tooltips all render, with two cosmetic defects deferred to M3 item 5 |
 | Quality | Full `pnpm run typecheck` (5 aggregates), staged lint, whitespace, and translation-pairing gates pass at `0d7c57a8` |
 
 ## Milestone M1 — Stats Feature Closure
@@ -50,6 +51,7 @@ Product-visible additions, each with locale dictionaries for all eight shipped l
 2. **`crush stats --range 7|30|all`.** The generated HTML opens at the chosen range instead of always all-time; the CLI help pages regenerate through `pnpm run gen-cli-help`.
 3. **Heatmap drill-down.** Clicking a day filters the companion and usage sections to that day; the URL keeps no state, and Escape clears the filter.
 4. **Empty-state artwork.** A V1b-style illustration for the zero-session state, obtained through the official plugin artwork process rather than drawn ad hoc.
+5. **Chart edge handling from browser verification.** Tooltips flip sides near the panel's left edge instead of being clipped by the sidebar, and the activity heatmap renders the full window grid with empty cells rather than only the columns that contain data.
 
 Acceptance: each item lands with focused tests and a browser screenshot; the `dsh-client-ui-ux` review checklist is applied.
 
